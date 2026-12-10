@@ -1,0 +1,40 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Super admin (admin.html). Must match ADMIN_EMAIL in admin.html and home.html.
+    function isAdmin() {
+      return request.auth != null
+          && request.auth.token.email == 'subash.admin@tsydiary.web.app';
+    }
+    function isOwner(userId) {
+      return request.auth != null && request.auth.uid == userId;
+    }
+
+    // Each customer's full diary: the owner reads/writes it, the admin can only read it.
+    match /users/{userId}/appData/vehicleDiary {
+      allow get: if isOwner(userId) || isAdmin();
+      allow create, update: if isOwner(userId);
+      allow delete: if false;
+    }
+
+    // Lets the admin panel find every customer's diary (collection-group query).
+    match /{path=**}/appData/{docId} {
+      allow list: if isAdmin();
+    }
+
+    // Customer directory shown in the admin panel (profile + totals).
+    match /customers/{userId} {
+      allow get: if isOwner(userId) || isAdmin();
+      allow list: if isAdmin();
+      allow create, update: if isOwner(userId) && request.resource.data.uid == userId;
+      allow delete: if false;
+    }
+
+    // Deny every other document unless a separate rule is added intentionally.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101b2d">
+<title>TSY Diary | Vehicle Business Manager</title>
+<meta name="description" content="Your TSY Diary dashboard: trips, fuel cost, expenses, shop sales and daily profit for your vehicle business.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="application-name" content="TSY Diary">
+<meta name="apple-mobile-web-app-title" content="TSY Diary">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
+<link rel="icon" type="image/png" sizes="96x96" href="favicon-96.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<style>html.auth-check body{visibility:hidden}</style>
+<script>document.documentElement.classList.add('auth-check');setTimeout(function(){document.documentElement.classList.remove('auth-check')},8000);</script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap');
+:root{--navy:#101b2d;--navy2:#17263d;--blue:#3478e5;--bg:#f4f6fa;--ink:#172338;--muted:#8994a6;--line:#e9edf3;--green:#15945d;--red:#d95757;--orange:#e39335;--purple:#815dd0;--shadow:0 8px 28px rgba(25,42,70,.06)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:'DM Sans',Arial,sans-serif;color:var(--ink);min-width:320px}button,input,select,textarea{font:inherit}button{cursor:pointer}.layout{min-height:100vh}.sidebar{position:fixed;inset:0 auto 0 0;width:258px;background:var(--navy);color:#fff;padding:22px 16px;display:flex;flex-direction:column;z-index:30;transition:.25s}.brand{display:flex;align-items:center;gap:12px;padding:0 8px 32px}.brand-logo{width:45px;height:45px;border-radius:13px;background:#fff;color:var(--navy);display:grid;place-items:center;font-size:13px;font-weight:800;overflow:hidden}.brand-logo img{width:100%;height:100%;object-fit:contain}.brand-name{font-size:17px;font-weight:800;letter-spacing:-.4px}.brand-sub{display:block;color:#91a0b6;font-size:10px;margin-top:3px}.nav-caption{padding:0 12px 12px;color:#73839b;font-size:10px;letter-spacing:1.5px;font-weight:700}.nav{display:grid;gap:5px}.nav-btn{border:0;background:transparent;color:#aebbd0;width:100%;padding:12px 13px;border-radius:9px;display:flex;align-items:center;gap:13px;text-align:left;font-size:13px;font-weight:600;transition:.18s}.nav-btn svg{width:18px;height:18px}.nav-btn:hover,.nav-btn.active{background:#243752;color:white}.nav-btn.active{box-shadow:inset 3px 0 #69a1ff}.side-revenue{margin-top:18px;padding:13px 12px;background:#1a2a41;border:1px solid #2a3d57;border-radius:11px;display:grid;gap:12px}.side-revenue div{display:grid;gap:4px}.side-revenue span{font-size:10px;color:#91a0b6}.side-revenue b{font-size:16px;color:#fff}.side-bottom{margin-top:auto}.account{border-top:1px solid #2a3a51;padding:15px 8px;display:flex;align-items:center;gap:10px}.avatar{width:34px;height:34px;border-radius:50%;background:#315b91;display:grid;place-items:center;font-weight:800;font-size:12px}.account b{font-size:11px;display:block}.account small{font-size:10px;color:#91a0b6}.logout{color:#ffaaaa}.main{margin-left:258px;min-height:100vh}.topbar{height:91px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 34px;position:sticky;top:0;z-index:15}.top-title h1{margin:0;font-size:20px;letter-spacing:-.5px}.top-title p{margin:5px 0 0;font-size:11px;color:var(--muted)}.top-right{display:flex;align-items:center;gap:28px}.top-revenue{display:grid;gap:4px}.top-revenue span{font-size:10px;color:var(--muted)}.top-revenue strong{font-size:16px}.menu-toggle{display:none}.content{max-width:1500px;margin:auto;padding:30px 34px}.welcome{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:23px}.welcome h2{font-size:21px;margin:0 0 5px;letter-spacing:-.5px}.welcome p{font-size:12px;color:var(--muted);margin:0}.btn{border:1px solid transparent;border-radius:9px;padding:10px 15px;font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:8px}.btn-primary{background:var(--blue);color:white;box-shadow:0 4px 10px #3478e52b}.btn-primary:hover{background:#2868ce}.btn-outline{background:#fff;border-color:#dfe5ee;color:#46546a}.btn-soft{background:#edf3ff;color:#2869d2}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin-bottom:22px}.dashboard-top-stats{grid-template-columns:repeat(4,minmax(0,1fr))}.stat{background:#fff;border:1px solid var(--line);border-radius:13px;padding:18px;display:flex;align-items:center;gap:14px;box-shadow:var(--shadow);min-width:0}.stat-icon{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;flex:0 0 44px}.stat-icon svg{width:21px;height:21px}.green{background:#e8f7ef;color:var(--green)}.blue{background:#eaf1ff;color:var(--blue)}.orange{background:#fff3e4;color:var(--orange)}.purple{background:#f1edff;color:var(--purple)}.stat-label{font-size:10px;color:var(--muted);display:block;margin-bottom:5px}.stat strong{font-size:19px;letter-spacing:-.4px;display:block;white-space:nowrap}.stat-note{font-size:9px;color:#a0a9b6;display:block;margin-top:4px}.panel{background:#fff;border:1px solid var(--line);border-radius:13px;padding:21px;box-shadow:var(--shadow);margin-bottom:20px}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:17px}.panel-head h3{margin:0;font-size:15px}.panel-head p{margin:4px 0 0;color:var(--muted);font-size:11px}.date-tools{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:15px}.date-switch{display:flex;align-items:center;gap:9px}.date-switch button{width:32px;height:32px;border:1px solid var(--line);border-radius:8px;background:#fff;color:#647187;display:grid;place-items:center}.date-switch strong{font-size:12px;min-width:105px;text-align:center}.date-input{border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:11px;color:#46546a}.ride-list{display:grid}.ride{display:flex;align-items:center;gap:13px;padding:13px 2px;border-bottom:1px solid #eff2f6}.ride:last-child{border-bottom:0}.ride-symbol{width:40px;height:40px;border-radius:11px;background:#edf3ff;color:#3478e5;display:grid;place-items:center;flex:0 0 40px}.ride-info{flex:1;min-width:0;display:grid;gap:4px}.ride-info b{font-size:12px}.ride-info span{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ride-info small{font-size:10px;color:var(--muted)}.ride-amount{text-align:right;display:grid;gap:4px;min-width:90px}.ride-amount b{font-size:12px}.ride-amount small{font-size:10px;color:var(--green)}.actions{display:flex;gap:5px}.icon-btn{width:30px;height:30px;border:1px solid var(--line);background:#fff;border-radius:8px;color:#6c788a;display:grid;place-items:center}.icon-btn svg{width:15px;height:15px}.icon-btn.delete{color:var(--red)}.empty{min-height:145px;display:grid;place-items:center;text-align:center;color:#9aa5b5;font-size:12px;gap:7px}.empty b{color:#58667a}.lower-grid{display:grid;grid-template-columns:1fr;gap:18px}.summary-line{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid #eff2f6;font-size:11px}.summary-line:last-child{border:0}.summary-line span{color:var(--muted)}.positive{color:var(--green)!important}.negative{color:var(--red)!important}.modal-bg{position:fixed;inset:0;background:#0c1729a8;z-index:80;display:grid;place-items:center;padding:18px;overflow:auto}.modal{background:#fff;border-radius:16px;width:min(690px,100%);max-height:calc(100vh - 36px);overflow:auto;padding:24px;box-shadow:0 20px 70px #0003}.modal.small{width:min(480px,100%)}.modal-head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:20px}.modal-head h2{font-size:19px;margin:0 0 5px}.modal-head p{font-size:11px;color:var(--muted);margin:0}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{display:grid;gap:6px;font-size:11px;font-weight:700;color:#536176}.field.full{grid-column:span 2}input,select,textarea{width:100%;border:1px solid #dfe5ed;border-radius:8px;padding:10px 11px;background:#fff;color:#1b2739;font-size:12px;outline:none}input:focus,select:focus,textarea:focus{border-color:#4785e8;box-shadow:0 0 0 3px #4785e81b}.calc{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;background:#f6f8fc;border:1px solid #edf0f5;border-radius:10px;padding:14px;margin-top:17px}.calc div{display:grid;gap:5px}.calc span{font-size:10px;color:var(--muted)}.calc b{font-size:13px}.modal-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:20px}.vehicle-setting{border:1px solid var(--line);border-radius:11px;padding:16px;margin-bottom:13px}.vehicle-head{display:flex;gap:10px;align-items:center;margin-bottom:13px}.vehicle-head input{font-weight:700}.filter-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.filter-result{margin-top:18px;padding:16px;border-radius:10px;background:#f6f8fc;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}.filter-result div{display:grid;gap:5px}.filter-result span{font-size:10px;color:var(--muted)}.filter-result b{font-size:16px}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:560px}th,td{text-align:left;padding:12px 10px;border-bottom:1px solid #edf0f4;font-size:11px}th{color:var(--muted);font-weight:600}.tag{font-size:10px;border-radius:20px;padding:4px 8px}.tag.income{background:#e8f7ef;color:var(--green)}.tag.expense{background:#fff2e7;color:#c57a29}.toast{position:fixed;right:22px;bottom:22px;background:#14233a;color:#fff;padding:12px 17px;border-radius:9px;font-size:12px;z-index:100;box-shadow:0 8px 25px #0002}.mobile-scrim{display:none}
+@media(max-width:1100px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.content{padding:25px}.topbar{padding:0 25px}}
+@media(max-width:760px){.calc{grid-template-columns:repeat(2,1fr)}.sidebar{transform:translateX(-100%);width:275px}.sidebar.open{transform:translateX(0)}.mobile-scrim.show{display:block;position:fixed;inset:0;background:#0c172977;z-index:25;border:0}.main{margin-left:0}.topbar{height:auto;min-height:78px;padding:13px 15px;align-items:flex-start;gap:10px}.menu-toggle{display:grid;width:34px;height:34px;border:1px solid var(--line);border-radius:8px;background:white;place-items:center;flex:0 0 34px}.top-heading{display:flex;gap:10px;align-items:center}.top-title h1{font-size:17px}.top-title p{font-size:9px}.top-right{gap:13px}.top-revenue span{font-size:9px}.top-revenue strong{font-size:12px}.content{padding:19px 14px}.welcome h2{font-size:18px}.welcome p{font-size:10px}.welcome .btn{font-size:10px;padding:9px}.stat{padding:13px;gap:9px}.stat-icon{width:36px;height:36px;flex-basis:36px}.stat strong{font-size:15px}.stat-label{font-size:9px}.panel{padding:15px}.lower-grid{grid-template-columns:1fr}.ride{gap:8px}.ride-amount{min-width:68px}.ride-info span{max-width:170px}.actions{gap:3px}.icon-btn{width:27px;height:27px}.calc{grid-template-columns:1fr 1fr}.calc div:last-child{grid-column:span 2}}
+@media(max-width:430px){.topbar{flex-wrap:wrap}.top-heading{width:100%}.top-right{width:100%;justify-content:flex-end;padding-left:44px}.top-revenue{flex:1}.stats{gap:9px}.stat{align-items:flex-start;flex-direction:column}.stat strong{font-size:14px}.form-grid,.filter-grid{grid-template-columns:1fr}.field.full{grid-column:span 1}.calc{grid-template-columns:1fr 1fr}.ride-info span{max-width:115px}.ride-amount{min-width:58px}.actions .icon-btn{width:25px;height:25px}.welcome{align-items:flex-start}}
+
+/* Updated layout: brand in top bar, all navigation in right sidebar */
+.sidebar{left:auto;right:0}
+.main{margin-left:0;margin-right:258px}
+.topbar{justify-content:space-between;padding:0 34px}
+.brand{display:flex;align-items:center;gap:12px;padding:0}
+.brand-logo{width:45px;height:45px;border-radius:13px;background:#f2f5fa;color:var(--navy);display:grid;place-items:center;font-size:13px;font-weight:800;overflow:hidden}
+.brand-logo img{width:100%;height:100%;object-fit:contain}
+.brand-name{font-size:18px;font-weight:800;letter-spacing:-.4px;color:var(--navy)}
+.brand-sub{display:block;color:var(--muted);font-size:10px;margin-top:3px}
+.page-title-hidden{display:none}
+.menu-toggle{border:1px solid var(--line);border-radius:8px;background:white;color:var(--navy);width:38px;height:38px;place-items:center}
+@media(max-width:760px){.calc{grid-template-columns:repeat(2,1fr)}.sidebar{right:0;left:auto;transform:translateX(100%);width:275px}.sidebar.open{transform:translateX(0)}.main{margin:0}.topbar{height:auto;min-height:78px;padding:13px 15px;align-items:center}.menu-toggle{display:grid}.brand-logo{width:40px;height:40px}.brand-name{font-size:16px}}
+
+/* TSY Diary yellow theme and compact revenue sidebar */
+:root{--blue:#e3b51b}
+.btn-primary{background:#e3b51b;color:#1b2432;box-shadow:0 4px 10px #e3b51b35}
+.btn-primary:hover{background:#c99c0d;color:#111}
+.btn-soft{background:#fff6cf;color:#806000}
+.blue{background:#fff4c2;color:#9a7300}
+.ride-symbol{background:#fff4c2;color:#9a7300}
+.ride-info span[style]{color:#a77b00!important}
+.nav-btn.active{box-shadow:inset 3px 0 #f2c400}
+.sidebar-revenue{display:grid;gap:10px;margin:8px 3px 20px}
+.sidebar-revenue-card{width:100%;text-align:left;cursor:pointer;border:1px solid #ffffff20;background:#ffffff0d;border-radius:11px;padding:13px 12px;display:grid;gap:6px;min-width:0;color:inherit}.sidebar-revenue-card:hover{background:#ffffff18;border-color:#ffd84d}.sidebar-actions{margin-top:8px}.dashboard-shortcuts{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}.dashboard-shortcuts .btn{font-size:11px}@media(max-width:760px){.dashboard-shortcuts{gap:6px}.dashboard-shortcuts .btn{padding:8px 10px;font-size:10px}}
+.sidebar-revenue-card span{font-size:10px;color:#c5cedb;font-weight:600}
+.sidebar-revenue-card strong{font-size:19px;color:#ffd84d;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+input:focus,select:focus,textarea:focus{border-color:#d6a900;box-shadow:0 0 0 3px #e3b51b25}
+@media(max-width:760px){
+ .sidebar{width:218px;padding:13px 10px}
+ .sidebar-revenue{gap:7px;margin:5px 2px 14px}
+ .sidebar-revenue-card{padding:10px;border-radius:9px}
+ .sidebar-revenue-card span{font-size:9px}
+ .sidebar-revenue-card strong{font-size:16px}
+ .nav{gap:4px}
+ .nav-btn{padding:10px 10px;font-size:12px;gap:10px}
+ .nav-btn svg{width:16px;height:16px}
+ .account{padding:10px 5px}
+ .avatar{width:30px;height:30px}
+}
+@media(max-width:360px){.sidebar{width:205px}}
+.table-wrap{max-width:100%}.customer-row{cursor:pointer}@media(max-width:760px){.stats[style*="repeat(3"]{grid-template-columns:1fr!important}.panel-head{flex-wrap:wrap}.panel-head input{max-width:100%!important}}
+
+/* Sidebar navigation and fixed current-day dashboard */
+.sidebar{overflow-y:auto;overflow-x:hidden;gap:7px}
+.sidebar-brand{padding:0 8px 18px;flex-shrink:0}
+.sidebar-back{border:1px solid #34465f;background:#1a2a41;color:#e9eef7;margin:0 0 5px}
+.sidebar-back:hover{background:#2a3d58;color:#fff}
+.sidebar .nav-caption{padding-top:5px}
+.sidebar-logout{flex-shrink:0}
+.date-tools{display:none!important}
+/* Dashboard shortcuts and compact navigation */
+.dashboard-shortcuts{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 18px}.dashboard-shortcuts .btn{min-height:40px}
+/* Final dashboard layout */
+.dashboard-add-trip{width:100%;min-height:66px;border-radius:14px;font-size:18px;font-weight:800;margin:2px 0 18px;box-shadow:0 7px 18px #e3b51b30}
+.completed-panel{margin-top:0}.date-tools{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:8px 0 15px}.date-picker-wrap{display:flex;align-items:center;gap:9px;color:var(--muted);font-size:12px;font-weight:700}.completed-trip-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:10px}.completed-trip-card{border:1px solid var(--line);border-radius:12px;background:#fff;padding:13px;display:grid;gap:10px;min-width:0}.completed-route{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;font-size:12px;font-weight:750}.completed-route span{overflow-wrap:anywhere}.completed-route .route-arrow{color:#b28a00;font-size:16px}.completed-trip-values{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.completed-trip-values div{background:#faf8ef;border-radius:8px;padding:8px;min-width:0}.completed-trip-values small{display:block;color:var(--muted);font-size:9px;margin-bottom:4px}.completed-trip-values b{font-size:12px;overflow-wrap:anywhere}.sidebar-logout{margin-top:auto!important;color:#ffd0c9!important}.sidebar{display:flex;flex-direction:column}.sidebar-actions{flex-shrink:0}
+@media(max-width:760px){.dashboard-add-trip{min-height:58px}.completed-trip-list{grid-template-columns:1fr}.date-tools{align-items:flex-start}.date-picker-wrap{width:100%;justify-content:space-between}}
+.date-tools-visible{display:flex!important}.top-home-back{margin-right:16px;white-space:nowrap}.topbar{gap:14px}.top-home-back[hidden]{display:none!important}@media(max-width:760px){.top-home-back{padding:8px 9px;font-size:10px;margin-right:0}.topbar{flex-wrap:wrap}.date-tools-visible{align-items:center}.date-switch{width:100%;justify-content:space-between}.date-switch strong{flex:1}}
+
+.bill-actions{display:flex;gap:8px;flex-wrap:wrap}.bill-hint{font-size:11px;color:var(--muted);margin:0}
+.bill-page{width:794px;min-height:1123px;padding:34px 38px;background:#fff;color:#222;font-family:Arial,sans-serif;page-break-after:always}
+.bill-header{display:flex;align-items:center;gap:16px;border-bottom:3px solid #e3b51b;padding-bottom:16px;margin-bottom:15px}
+.bill-logo{width:76px;height:76px;object-fit:contain;border-radius:8px}.bill-brand{font-size:25px;font-weight:800;color:#202020}.bill-subtitle{font-size:11px;color:#777;margin-top:5px}
+.bill-meta{display:flex;justify-content:space-between;gap:12px;font-size:11px;margin:12px 0 16px}
+.bill-trip{border:1px solid #e8d88f;border-left:5px solid #e3b51b;border-radius:8px;padding:10px 12px;margin:0 0 9px;break-inside:avoid}
+.bill-trip-top{display:flex;justify-content:space-between;gap:10px;font-size:10px;color:#666;margin-bottom:7px}
+.bill-route{font-size:13px;font-weight:700;margin-bottom:8px;overflow-wrap:anywhere}
+.bill-trip-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+.bill-trip-grid div{background:#fff9df;padding:7px;border-radius:5px;min-width:0}
+.bill-trip-grid small{display:block;font-size:8px;color:#777;margin-bottom:4px}.bill-trip-grid b{font-size:10px;overflow-wrap:anywhere}
+.bill-page{display:flex;flex-direction:column}.bill-footer{border-top:1px solid #e8d88f;margin-top:auto;padding-top:8px;text-align:center;color:#777;line-height:1.5}.bill-enquiry{font-size:10px;color:#555}.bill-enquiry b{color:#222}.bill-copy{font-size:8px;color:#999;margin-top:2px}.bill-total{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;background:#101b2d;color:#fff;border-radius:8px;padding:10px 12px;margin:4px 0 12px}.bill-total small{display:block;font-size:8px;color:#c5cedb;margin-bottom:4px}.bill-total b{font-size:11px;color:#ffd84d}.page-bill{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}@media(max-width:760px){.page-bill{width:100%;margin-left:0}.page-bill .btn{flex:1}}
+@media(max-width:760px){.bill-actions{width:100%}.bill-actions .btn{flex:1;font-size:10px}}
+
+/* ---- polish fixes ---- */
+.modal-bg.setup-bg{place-items:center !important;align-items:center !important;padding:16px;backdrop-filter:blur(3px)}
+.modal.setup-card{width:min(400px,100%);padding:26px 24px 18px;border-radius:20px;text-align:center;box-shadow:0 30px 90px #0b1424a6;animation:pfIn .2s ease-out;max-height:calc(100dvh - 32px)}
+.setup-icon{width:56px;height:56px;margin:0 auto 12px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(145deg,#f7d24a,#e3a51b);color:#101b2d;box-shadow:0 10px 24px #e3a51b40}
+.setup-icon svg{width:27px;height:27px}
+.setup-card h2{margin:0 0 6px;font-size:20px;color:var(--navy)}
+.setup-sub{margin:0 0 18px;font-size:13px;line-height:1.5;color:var(--muted)}
+.setup-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;text-align:left}
+.setup-field span{display:block;font-size:11.5px;font-weight:700;color:#3a465a;margin-bottom:6px}
+.setup-input{display:flex;align-items:center;height:46px;border:1.5px solid var(--line);border-radius:12px;background:#fff;overflow:hidden;transition:border-color .15s,box-shadow .15s}
+.setup-input:focus-within{border-color:#e3a51b;box-shadow:0 0 0 4px #f3c62333}
+.setup-input input{flex:1;min-width:0;height:100%;border:0;outline:none;padding:0 4px 0 12px;font-size:16px;font-weight:700;color:var(--navy);background:transparent}
+.setup-input input.invalid{color:#c2341f}.setup-input:has(input.invalid){border-color:#e2725f;box-shadow:0 0 0 4px #e2725f1f}
+.setup-input em{font-style:normal;font-size:11.5px;font-weight:700;color:#8a94a6;padding:0 10px;height:100%;display:flex;align-items:center;background:#f7f9fc;border-left:1.5px solid var(--line)}
+.setup-preview{margin:12px 0 0;padding:9px 12px;border-radius:10px;background:#fff8dd;border:1px solid #f3e3a5;font-size:12px;color:#6b5200}
+.setup-preview b{color:#101b2d}
+.setup-error{margin-top:10px;padding:8px 11px;border-radius:10px;background:#fdecec;border:1px solid #f6c9c9;color:#b42318;font-size:12.5px;font-weight:600;text-align:left}
+.setup-actions{display:grid;grid-template-columns:1fr 1.4fr;gap:10px;margin-top:16px}
+.setup-actions .btn{min-height:44px;justify-content:center}
+.setup-note{margin:12px 0 0;font-size:11.5px;color:#98a2b1}
+@media(max-width:420px){.modal.setup-card{padding:22px 16px 14px;border-radius:18px}.setup-card h2{font-size:18px}.setup-sub{font-size:12.5px;margin-bottom:14px}.setup-grid{gap:8px}.setup-input{height:44px}.setup-input em{padding:0 7px;font-size:10.5px}.setup-input input{font-size:15px;padding-left:10px}}
+header.topbar{background:#101b2d;border-bottom:1px solid #ffffff12;box-shadow:0 6px 20px #0b142426;height:72px;min-height:0;padding-top:0;padding-bottom:0;align-items:center}
+header.topbar::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:linear-gradient(90deg,#f3c623,#e3a51b 40%,transparent)}
+header.topbar .brand-name{color:#fff}
+header.topbar .brand-sub{color:#9fabbf}
+header.topbar .brand-logo{border-radius:50%;width:42px;height:42px;box-shadow:0 0 0 2px #101b2d,0 0 0 3.5px #f3c623}
+header.topbar .menu-toggle{background:#ffffff12;border:1px solid #ffffff26;color:#fff}
+header.topbar .top-home-back{background:#ffffff12;border:1px solid #ffffff26;color:#fff}
+header.topbar .top-home-back:hover{background:#ffffff1f}
+@media(max-width:760px){header.topbar{height:60px;padding:0 14px;flex-wrap:nowrap}header.topbar .brand-logo{width:36px;height:36px}}
+.modal-bg.profile-bg{place-items:center !important;align-items:center !important;padding:16px;backdrop-filter:blur(3px)}
+.modal.profile-card{width:min(440px,100%);max-height:calc(100dvh - 32px);padding:0;border-radius:20px;overflow:auto;display:block;box-shadow:0 30px 90px #0b1424a6;animation:pfIn .2s ease-out}
+@keyframes pfIn{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
+.pf-side{position:relative;background:radial-gradient(130% 120% at 0% 0%,#24375a 0%,#101b2d 62%);color:#fff;padding:22px 20px 18px;display:grid;grid-template-columns:64px 1fr auto;gap:14px;align-items:center}
+.pf-side::after{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,#f3c623,#e3a51b)}
+.pf-avatar{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#f7d24a,#e3a51b);color:#101b2d;font-size:22px;font-weight:800;box-shadow:0 0 0 4px #ffffff14}
+.pf-who{min-width:0}
+.pf-name{font-size:18px;font-weight:800;color:#fff;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pf-role{font-size:12px;color:#aeb9cc;margin-top:2px}
+.pf-sync{display:inline-flex;align-items:center;gap:6px;margin-top:7px;padding:3px 9px;border-radius:999px;background:#ffffff12;border:1px solid #ffffff1f;font-size:10.5px;color:#d6deea;max-width:100%}
+.pf-sync i{width:7px;height:7px;border-radius:50%;background:#f3c623;flex-shrink:0}.pf-sync.ok i{background:#34d399}
+.pf-sync span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pf-close{align-self:start;width:32px;height:32px;font-size:15px;background:#ffffff14 !important;border:1px solid #ffffff24 !important;color:#fff !important;border-radius:9px}
+.pf-stats{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:4px}
+.pf-stat{padding:9px 6px;border-radius:11px;background:#ffffff0d;border:1px solid #ffffff14;text-align:center}
+.pf-stat b{display:block;font-size:15px;color:#ffd84d}.pf-stat span{font-size:10.5px;color:#aeb9cc}
+.pf-main{background:#fff}
+.pf-head{padding:16px 20px 4px}
+.pf-head h2{margin:0;font-size:16px;color:var(--navy)}.pf-head p{margin:3px 0 0;color:var(--muted);font-size:12px}
+.pf-body{padding:10px 20px 4px;display:grid;gap:8px}
+.pf-item{display:grid;grid-template-columns:36px 1fr;gap:12px;align-items:center;padding:10px 12px;border:1px solid #edf0f5;border-radius:12px;background:#fbfcfe}
+.pf-icon{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:#fff6d1;color:#9a7300}
+.pf-icon svg{width:17px;height:17px}
+.pf-item small{display:block;font-size:10.5px;font-weight:700;letter-spacing:.3px;text-transform:uppercase;color:#8a94a6;margin-bottom:1px}
+.pf-item b{font-size:14px;color:var(--navy);overflow-wrap:anywhere}.pf-item b.muted{color:#aab3c2;font-weight:600;font-style:italic}
+.pf-item .field{margin:0;font-size:11px}.pf-item input{width:100%;margin-top:4px;font-size:14px;padding:9px 11px}
+.pf-error{background:#fdecec;color:#b42318;border:1px solid #f6c9c9;border-radius:10px;padding:8px 11px;font-size:12.5px;font-weight:600}
+.pf-foot{display:flex;gap:10px;padding:14px 20px calc(16px + env(safe-area-inset-bottom));background:#fff;position:sticky;bottom:0}
+.pf-foot .btn{flex:1;min-height:42px;font-size:13.5px}
+@media(max-width:480px){.modal-bg.profile-bg{padding:12px}.modal.profile-card{border-radius:18px}.pf-side{grid-template-columns:54px 1fr auto;padding:18px 16px 14px;gap:12px}.pf-avatar{width:54px;height:54px;font-size:19px}.pf-name{font-size:16px}
+ .pf-head{padding:14px 16px 2px}.pf-body{padding:10px 16px 4px}.pf-foot{padding:12px 16px calc(14px + env(safe-area-inset-bottom))}.pf-item{padding:9px 11px}}
+.backup-actions{display:flex;gap:9px;flex-wrap:wrap;margin:4px 0 10px}
+.backup-status{font-size:12px;font-weight:700;color:#7a5d00;background:#fff8d9;border:1px solid #f0df9b;border-radius:9px;padding:9px 12px;margin:0 0 12px}
+.backup-status.ok{color:#11734b;background:#e9f9f1;border-color:#bfe9d3}
+@media(max-width:760px){.backup-actions .btn{flex:1 1 calc(50% - 9px)}}
+.modal-bg{padding:16px;place-items:center}
+.modal{max-height:calc(100dvh - 32px);overscroll-behavior:contain;padding-bottom:0}
+.modal-actions{position:sticky;bottom:0;background:#fff;margin:20px -24px 0;padding:14px 24px calc(14px + env(safe-area-inset-bottom));border-top:1px solid #eef1f5;z-index:2}
+.modal-actions .btn{min-width:110px;min-height:44px}
+.field input::placeholder{color:#aab3c2;font-weight:500;opacity:1}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:#e3b51b;box-shadow:0 0 0 3px #e3b51b33}
+.sidebar .brand-name{color:#fff}
+.toast{right:auto;left:50%;transform:translateX(-50%);bottom:24px;max-width:calc(100vw - 32px);text-align:center}
+.completed-trip-card .icon-btn{width:36px;height:36px;font-size:15px}
+.btn[disabled]{opacity:.6;cursor:wait}
+body.modal-open{overflow:hidden}
+@media(max-width:760px){.modal-bg{padding:10px;align-items:end}.modal{padding:20px 18px 0;border-radius:18px}.modal-actions{margin:16px -18px 0;padding-left:18px;padding-right:18px}.modal-actions .btn{flex:1}}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+  <div class="brand sidebar-brand"><div class="brand-logo"><img src="logo.png" alt="TSY" onerror="const p=this.parentElement;if(p){p.textContent='TSY'}"></div><div><div class="brand-name">TSY Diary</div><span class="brand-sub">Vehicle & Shop Manager</span></div></div>
+  <button class="nav-btn sidebar-back" id="backHomeBtn" type="button">← <span>Back to Home</span></button>
+  <div class="sidebar-revenue">
+    <button class="sidebar-revenue-card revenue-link" id="todayRevenueBtn" type="button"><span>Today Revenue</span><strong id="sideTodayRevenue">₹0</strong></button>
+    <button class="sidebar-revenue-card revenue-link" id="monthlyRevenueBtn" type="button"><span>Monthly Revenue</span><strong id="sideMonthRevenue">₹0</strong></button>
+  </div>
+  <nav class="nav sidebar-actions" aria-label="Account">
+    <button class="nav-btn" id="profileBtn" type="button">♙ <span>Profile</span></button>
+  </nav>
+  <nav class="nav sidebar-actions" aria-label="Main navigation">
+    <button class="nav-btn active" data-page="dashboard" type="button">▦ <span>Dashboard</span></button>
+    <button class="nav-btn" data-page="filters" type="button">☷ <span>Filters & Reports</span></button>
+    <button class="nav-btn" data-page="settings" type="button">⚙ <span>Settings</span></button>
+  </nav>
+  <button class="nav-btn sidebar-logout" id="logoutBtn" type="button">⇥ <span>Logout</span></button>
+</aside>
+<button class="mobile-scrim" id="scrim"></button>
+<main class="main">
+<header class="topbar">
+  <button class="btn btn-outline top-home-back" id="topHomeBack" type="button" hidden>← Home</button>
+  <div class="brand"><div class="brand-logo"><img src="logo.png" alt="TSY" onerror="const p=this.parentElement;if(p){p.textContent='TSY'}"></div><div><div class="brand-name">TSY Diary</div><span class="brand-sub">Vehicle & Shop Manager</span></div></div>
+  <span id="pageTitle" class="page-title-hidden">Dashboard</span>
+  <button class="menu-toggle" id="menuToggle" aria-label="Open sidebar">☰</button>
+</header>
+<div class="content">
+<section class="page" id="dashboardPage">
+  <div class="welcome"><div><h2>Dashboard</h2><p>Your daily ride and profit summary.</p></div></div>
+  <div class="stats dashboard-top-stats">
+    <div class="stat"><div class="stat-icon green">₹</div><div><span class="stat-label">Today Revenue</span><strong id="cardRevenue">₹0</strong></div></div>
+    <div class="stat"><div class="stat-icon purple">↗</div><div><span class="stat-label">Today Profit</span><strong id="cardProfit">₹0</strong></div></div>
+    <div class="stat"><div class="stat-icon orange">−</div><div><span class="stat-label">Today Expense</span><strong id="cardExpenses">₹0</strong></div></div>
+    <div class="stat"><div class="stat-icon blue">▣</div><div><span class="stat-label">Total Trips</span><strong id="cardRides">0</strong></div></div>
+  </div>
+  <button class="btn btn-primary dashboard-add-trip" id="dashboardAddRide">＋ Add Trip</button>
+  <section class="panel completed-panel">
+    <div class="panel-head"><div><h3>Completed Trips</h3><p id="tripSubtitle">Trips recorded for the selected date.</p></div></div>
+    <div class="completed-trip-list" id="dashboardRides"><div class="empty">No completed trips for this date.</div></div>
+  </section>
+</section>
+<section class="page" id="todayPage" hidden>
+  <div class="welcome"><div><h2>Today Revenue</h2><p>Daily rides, shop sales, expenses and profit.</p></div></div>
+  <section class="panel"><div class="date-tools date-tools-visible"><div class="date-switch"><button type="button" id="todayPrev" aria-label="Previous day">‹</button><strong id="todayDateLabel">Dec 7, 2026</strong><button type="button" id="todayNext" aria-label="Next day">›</button></div><button type="button" class="btn btn-outline" id="todayJumpNow">Today</button><div class="bill-actions page-bill"><button type="button" class="btn btn-primary" id="todayBillDownload">⬇ Download Bill</button><button type="button" class="btn btn-outline" id="todayBillPrint">Print / PDF</button></div></div>
+  <div class="stats" style="grid-template-columns:repeat(4,minmax(0,1fr))"><div class="stat"><div class="stat-icon green">₹</div><div><span class="stat-label">Revenue</span><strong id="todayRevenueTotal">₹0</strong></div></div><div class="stat"><div class="stat-icon orange">−</div><div><span class="stat-label">Expenses</span><strong id="todayExpenseTotal">₹0</strong></div></div><div class="stat"><div class="stat-icon purple">↗</div><div><span class="stat-label">Profit</span><strong id="todayProfitTotal">₹0</strong></div></div><div class="stat"><div class="stat-icon blue">▣</div><div><span class="stat-label">Trips</span><strong id="todayTripTotal">0</strong></div></div></div></section>
+  <section class="panel"><div class="panel-head"><h3>Trips for this day</h3></div><div id="todayRidesList" class="ride-list"></div></section>
+  <section class="panel"><div class="panel-head"><h3>Shop sales for this day</h3></div><div id="todayShopList" class="ride-list"></div></section>
+</section>
+<section class="page" id="monthlyPage" hidden>
+  <div class="welcome"><div><h2>Monthly Revenue</h2><p>Monthly business summary and activity.</p></div></div>
+  <section class="panel"><div class="date-tools date-tools-visible"><div class="date-switch"><button type="button" id="monthPrev" aria-label="Previous month">‹</button><strong id="monthDateLabel">December 2026</strong><button type="button" id="monthNext" aria-label="Next month">›</button></div><button type="button" class="btn btn-outline" id="monthJumpNow">This Month</button><div class="bill-actions page-bill"><button type="button" class="btn btn-primary" id="monthBillDownload">⬇ Download Bill</button><button type="button" class="btn btn-outline" id="monthBillPrint">Print / PDF</button></div></div>
+  <div class="stats" style="grid-template-columns:repeat(4,minmax(0,1fr))"><div class="stat"><div class="stat-icon green">₹</div><div><span class="stat-label">Revenue</span><strong id="monthRevenueTotal">₹0</strong></div></div><div class="stat"><div class="stat-icon orange">−</div><div><span class="stat-label">Expenses</span><strong id="monthExpenseTotal">₹0</strong></div></div><div class="stat"><div class="stat-icon purple">↗</div><div><span class="stat-label">Profit</span><strong id="monthProfitTotal">₹0</strong></div></div><div class="stat"><div class="stat-icon blue">▣</div><div><span class="stat-label">Trips</span><strong id="monthTripTotal">0</strong></div></div></div></section>
+  <section class="panel"><div class="panel-head"><h3>Monthly activity</h3></div><div id="monthlyActivityList" class="ride-list"></div></section>
+</section>
+<section class="page" id="ridesPage" hidden>
+  <div class="welcome"><div><h2>Vehicle Rides</h2><p>Manage all your auto, Tata Ace and other vehicle trips.</p></div><button class="btn btn-primary" id="addRideBtn2">＋ Add New Ride</button></div>
+  <section class="panel"><div class="panel-head"><h3>All Rides</h3><input id="rideSearch" class="date-input" placeholder="Search rides…" style="max-width:220px"></div><div id="allRides" class="ride-list"></div></section>
+</section>
+<section class="page" id="shopPage" hidden>
+  <div class="welcome"><div><h2>Shop Business</h2><p>Shop sales and shop expenses are kept separate from vehicle rides and customers.</p></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-primary" id="addShopSaleBtn">＋ Add Sale</button><button class="btn btn-outline" id="addShopExpenseBtn">＋ Add Shop Expense</button></div></div>
+  <div class="stats" style="grid-template-columns:repeat(3,minmax(0,1fr))"><div class="stat"><div class="stat-icon green">₹</div><div><span class="stat-label">Shop Sales</span><strong id="shopSalesTotal">₹0</strong></div></div><div class="stat"><div class="stat-icon orange">−</div><div><span class="stat-label">Shop Expenses</span><strong id="shopExpensesTotal">₹0</strong></div></div><div class="stat"><div class="stat-icon purple">↗</div><div><span class="stat-label">Shop Profit</span><strong id="shopProfitTotal">₹0</strong></div></div></div>
+  <section class="panel"><div class="panel-head"><h3>Shop Sales History</h3><input id="shopSaleSearch" class="date-input" placeholder="Search product or date…" style="max-width:220px"></div><div class="table-wrap"><table><thead><tr><th>Date</th><th>Product / Item</th><th>Qty</th><th>Notes</th><th>Sale Amount</th><th>Actions</th></tr></thead><tbody id="shopSalesRows"></tbody></table></div><div id="shopSalesEmpty" class="empty">No shop sales recorded yet.</div></section>
+  <section class="panel"><div class="panel-head"><h3>Shop Expense History</h3><input id="shopExpenseSearch" class="date-input" placeholder="Search expense…" style="max-width:220px"></div><div class="table-wrap"><table><thead><tr><th>Date</th><th>Expense</th><th>Qty</th><th>Category</th><th>Amount</th><th>Actions</th></tr></thead><tbody id="shopExpenseRows"></tbody></table></div><div id="shopExpenseEmpty" class="empty">No shop expenses recorded yet.</div></section>
+</section>
+<section class="page" id="customersPage" hidden>
+  <div class="welcome"><div><h2>Customers</h2><p>Save customer details and view their vehicle ride history.</p></div><button class="btn btn-primary" id="addCustomerBtn">＋ Add Customer</button></div>
+  <div class="stats" style="grid-template-columns:repeat(3,minmax(0,1fr))"><div class="stat"><div class="stat-icon blue">♙</div><div><span class="stat-label">Total Customers</span><strong id="customerCount">0</strong></div></div><div class="stat"><div class="stat-icon green">🚘</div><div><span class="stat-label">Customer Rides</span><strong id="customerRideCount">0</strong></div></div><div class="stat"><div class="stat-icon orange">₹</div><div><span class="stat-label">Customer Revenue</span><strong id="customerRevenue">₹0</strong></div></div></div>
+  <section class="panel"><div class="panel-head"><h3>Customer List</h3><input id="customerSearch" class="date-input" placeholder="Search name or phone…" style="max-width:240px"></div><div class="table-wrap"><table><thead><tr><th>Customer</th><th>Phone</th><th>Address</th><th>Rides</th><th>Total Revenue</th><th>Actions</th></tr></thead><tbody id="customerRows"></tbody></table></div><div id="customerEmpty" class="empty">No customers added yet. Add your first customer.</div></section>
+</section>
+<section class="page" id="expensesPage" hidden>
+  <div class="welcome"><div><h2>Vehicle Expenses</h2><p>Track fuel, service, repairs, permits and other vehicle costs only.</p></div><button class="btn btn-primary" id="addExpenseBtn">＋ Add Expense</button></div>
+  <div class="stats" style="grid-template-columns:repeat(3,minmax(0,1fr))"><div class="stat"><div class="stat-icon orange">₹</div><div><span class="stat-label">Total Expenses</span><strong id="expenseTotal">₹0</strong></div></div><div class="stat"><div class="stat-icon blue">⛽</div><div><span class="stat-label">Fuel Expenses</span><strong id="expenseFuel">₹0</strong></div></div><div class="stat"><div class="stat-icon purple">🔧</div><div><span class="stat-label">Maintenance</span><strong id="expenseMaintenance">₹0</strong></div></div></div>
+  <section class="panel"><div class="panel-head"><h3>Expense History</h3><select id="expenseVehicleFilter" class="date-input" style="max-width:190px"><option value="">All vehicles</option></select></div><div class="table-wrap"><table><thead><tr><th>Date</th><th>Vehicle</th><th>Category</th><th>Details</th><th>Amount</th><th>Actions</th></tr></thead><tbody id="expenseRows"></tbody></table></div><div id="expenseEmpty" class="empty">No vehicle expenses recorded yet.</div></section>
+</section>
+<section class="page" id="filtersPage" hidden>
+  <div class="welcome"><div><h2>Filters & Reports</h2><p>Choose any date range to review business performance.</p></div><button class="btn btn-outline" id="clearFilters">Clear Filters</button></div>
+  <section class="panel"><div class="filter-grid"><label class="field">Start Date<input type="date" id="filterFrom"></label><label class="field">End Date<input type="date" id="filterTo"></label></div><div class="filter-result"><div><span>Total rides</span><b id="filterCount">0</b></div><div><span>Ride revenue</span><b id="filterRevenue">₹0</b></div><div><span>Ride expenses</span><b id="filterExpenses">₹0</b></div><div><span>Net profit (revenue − fuel − other costs)</span><b class="positive" id="filterProfit">₹0</b></div></div></section>
+  <section class="panel"><div class="panel-head"><div><h3>Trip Bill Download</h3><p>Creates an A4 trip statement with up to 10 trips per page.</p></div><div class="bill-actions"><button class="btn btn-primary" type="button" id="downloadTripBill">⬇ Download Bill Image</button><button class="btn btn-outline" type="button" id="printTripBill">Print / Save A4 PDF</button><button class="btn btn-outline" type="button" id="exportFilteredTrips">⬇ Export to Excel</button></div></div><p class="bill-hint">Uses the date filters above. The bill includes trip route, kilometres, fare, fuel cost and profit.</p></section>
+  <section class="panel"><div class="panel-head"><h3>Filtered Rides</h3></div><div id="filteredRides" class="ride-list"></div></section>
+</section>
+<section class="page" id="settingsPage" hidden>
+  <div class="welcome"><div><h2>Settings</h2><p>Set your vehicle mileage and petrol price. These values calculate fuel for every new trip.</p></div></div>
+  <section class="panel"><div class="panel-head"><div><h3>Mileage & Petrol Details</h3><p>Update these values whenever mileage or petrol price changes.</p></div></div><div class="form-grid"><label class="field">Petrol price or diesel per litre (₹)<input id="settingFuelPrice" type="number" min="0" step="0.01" value="100"></label><label class="field">Vehicle mileage (KM per litre)<input id="settingMileage" type="number" min="0.1" step="0.1" value="30"></label></div><button class="btn btn-primary" id="saveSettings" style="margin-top:16px">Save Mileage & Petrol Settings</button></section>
+</section>
+</div></main></div>
+<div id="modalRoot"></div><div class="toast" id="toast" hidden></div>
+<script>
+const $=id=>document.getElementById(id);
+const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+let selectedDay=today(), selectedMonth=today().slice(0,7);
+const dateObj=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d||1)};
+const dateKey=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const monthKey=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`;
+const shiftDay=(s,n)=>{const d=dateObj(s);d.setDate(d.getDate()+n);return dateKey(d)};
+const shiftMonth=(s,n)=>{const [y,m]=s.split('-').map(Number),d=new Date(y,m-1+n,1);return monthKey(d)};
+const prettyDay=s=>dateObj(s).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
+const prettyMonth=s=>dateObj(s+'-01').toLocaleDateString('en-IN',{month:'long',year:'numeric'});
+const money=n=>'₹'+Number(n||0).toLocaleString('en-IN',{maximumFractionDigits:2});
+const formatTime=t=>{if(!t)return '';const m=String(t).match(/^(\d{1,2}):(\d{2})/);if(!m)return String(t);let h=Number(m[1]);const ap=h>=12?'PM':'AM';h=h%12||12;return `${h}:${m[2]} ${ap}`};
+const num=v=>Number(v||0);
+const safe=(s='')=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const readStore=(key,fallback)=>{try{const raw=localStorage.getItem(key);return raw===null?fallback:JSON.parse(raw)}catch(error){console.warn('Invalid saved data for '+key+'; using defaults.',error);return fallback}};
+let rides=readStore('tsy_rides',[]);
+let customers=readStore('tsy_customers',[]);
+let expenses=readStore('tsy_vehicle_expenses',[]);
+let vehicles=readStore('tsy_vehicles',null)||[{id:'auto',name:'Auto',mileage:30,fuelPrice:100},{id:'ace',name:'Tata Ace',mileage:15,fuelPrice:100}];
+let fuelSettings=readStore('tsy_fuel_settings',null)||{mileage:num(vehicles[0]?.mileage)||30,fuelPrice:num(vehicles[0]?.fuelPrice)||100};
+let shopSales=readStore('tsy_shop_sales',[]);
+let shopExpenses=readStore('tsy_shop_expenses',[]);
+let editingRide=null, editingCustomer=null, editingExpense=null;
+let accountProfile=readStore('tsy_profile',null)||{firstName:'',phone:'',email:''};
+function persist(){localStorage.setItem('tsy_rides',JSON.stringify(rides));localStorage.setItem('tsy_customers',JSON.stringify(customers));localStorage.setItem('tsy_vehicle_expenses',JSON.stringify(expenses));localStorage.setItem('tsy_vehicles',JSON.stringify(vehicles));localStorage.setItem('tsy_fuel_settings',JSON.stringify(fuelSettings));localStorage.setItem('tsy_shop_sales',JSON.stringify(shopSales));localStorage.setItem('tsy_shop_expenses',JSON.stringify(shopExpenses));if(window.tsyCloudSave)window.tsyCloudSave({rides,customers,expenses,vehicles,fuelSettings,shopSales,shopExpenses,profile:accountProfile})}
+function toast(msg){const el=$('toast');if(!el){console.info(msg);return}el.textContent=msg;el.hidden=false;setTimeout(()=>{if(el.isConnected)el.hidden=true},2400)}
+function sum(list,key){return list.reduce((s,x)=>s+num(x[key]),0)}
+function nav(page){const target=$(page+'Page');if(!target){console.warn('Page not found:',page);return}document.querySelectorAll('.page').forEach(p=>p.hidden=true);target.hidden=false;document.querySelectorAll('.nav-btn[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));$('pageTitle').textContent=({dashboard:'Dashboard',today:'Today Revenue',monthly:'Monthly Revenue',rides:'Vehicle Rides',shop:'Shop Business',customers:'Customers',expenses:'Vehicle Expenses',filters:'Filters & Reports',settings:'Settings'})[page]||page;$('topHomeBack').hidden=page==='dashboard';$('sidebar').classList.remove('open');$('scrim').classList.remove('show');render()}
+document.querySelectorAll('.nav-btn[data-page]').forEach(b=>b.onclick=()=>nav(b.dataset.page));
+$('profileBtn').onclick=openProfile;$('logoutBtn').onclick=()=>{if(window.tsyLogout)window.tsyLogout();else toast('Account session is managed by Firebase.');};
+$('dashboardAddRide').onclick=()=>openRide();document.querySelectorAll('[data-open-page]').forEach(b=>b.onclick=()=>nav(b.dataset.openPage));
+$('todayRevenueBtn').onclick=()=>nav('today');
+$('monthlyRevenueBtn').onclick=()=>nav('monthly');
+$('topHomeBack').onclick=()=>nav('dashboard');
+$('todayPrev').onclick=()=>{selectedDay=shiftDay(selectedDay,-1);renderToday()};$('todayNext').onclick=()=>{selectedDay=shiftDay(selectedDay,1);renderToday()};$('todayJumpNow').onclick=()=>{selectedDay=today();renderToday()};
+$('monthPrev').onclick=()=>{selectedMonth=shiftMonth(selectedMonth,-1);renderMonthly()};$('monthNext').onclick=()=>{selectedMonth=shiftMonth(selectedMonth,1);renderMonthly()};$('monthJumpNow').onclick=()=>{selectedMonth=today().slice(0,7);renderMonthly()};
+$('menuToggle').onclick=()=>{$('sidebar').classList.add('open');$('scrim').classList.add('show')};$('scrim').onclick=()=>{$('sidebar').classList.remove('open');$('scrim').classList.remove('show')};
+$('addRideBtn2').onclick=()=>openRide();
+if($('viewAllBtn'))$('viewAllBtn').onclick=()=>nav('rides');
+$('backHomeBtn').onclick=()=>nav('dashboard');
+function rowHTML(r){const profit=num(r.amount)-num(r.fuelCost)-num(r.otherExpense),expense=num(r.fuelCost)+num(r.otherExpense);return `<div class="ride"><div class="ride-symbol">🚘</div><div class="ride-info"><b>${safe(r.vehicle||'Ride')}</b><span>${safe(r.pickup)} <span style="color:#b28a00">→</span> ${safe(r.drop)}</span><small>${safe(r.date)} · ${safe(formatTime(r.time))} · ${num(r.distance).toFixed(1)} KM</small></div><div class="ride-amount"><b>${money(r.amount)}</b><small>Profit ${money(profit)}</small><small>Expense ${money(expense)}</small></div><div class="actions"><button class="icon-btn" title="Edit" onclick="editRide('${r.id}')">✎</button><button class="icon-btn delete" title="Delete" onclick="deleteRide('${r.id}')">×</button></div></div>`}
+function completedTripHTML(r){const profit=num(r.amount)-num(r.fuelCost)-num(r.otherExpense),expense=num(r.fuelCost)+num(r.otherExpense);return `<article class="completed-trip-card"><small class="trip-saved-time">${safe(r.date?prettyDay(r.date):'')} · ${safe(formatTime(r.time))}</small><div class="completed-route"><span>📍 ${safe(r.pickup||'Pickup')}</span><span class="route-arrow">→</span><span>🏁 ${safe(r.drop||'Drop')}</span></div><div class="completed-trip-values"><div><small>Total amount</small><b>${money(r.amount)}</b></div><div><small>Expense</small><b>${money(expense)}</b></div><div><small>Profit</small><b class="${profit>=0?'positive':'negative'}">${money(profit)}</b></div></div><div class="actions"><button class="icon-btn" title="Edit trip" onclick="editRide('${r.id}')">✎</button><button class="icon-btn delete" title="Delete trip" onclick="deleteRide('${r.id}')">×</button></div></article>`}
+function renderDashboard(){const d=today();const todays=rides.filter(r=>r.date===d).sort((a,b)=>(b.date||'').localeCompare(a.date||'')||(b.time||'').localeCompare(a.time||'')),rev=sum(todays,'amount'),fuel=sum(todays,'fuelCost'),other=sum(todays,'otherExpense')+sum(expenses.filter(x=>x.date===d),'amount'),shopRevenue=sum(shopSales.filter(x=>x.date===d),'amount'),shopCost=sum(shopExpenses.filter(x=>x.date===d),'amount');const combinedRevenue=rev+shopRevenue,combinedExpense=fuel+other+shopCost,combinedProfit=combinedRevenue-combinedExpense;$('tripSubtitle').textContent='Trips completed today.';$('cardRevenue').textContent=money(combinedRevenue);$('cardRides').textContent=todays.length;$('cardExpenses').textContent=money(combinedExpense);$('cardProfit').textContent=money(combinedProfit);$('dashboardRides').innerHTML=todays.length?todays.map(completedTripHTML).join(''):'<div class="empty">No completed trips today.</div>'; }
+function renderTop(){const d=today(),t=rides.filter(r=>r.date===d),m=rides.filter(r=>r.date?.slice(0,7)===d.slice(0,7)),st=shopSales.filter(x=>x.date===d),sm=shopSales.filter(x=>x.date?.slice(0,7)===d.slice(0,7));$('sideTodayRevenue').textContent=money(sum(t,'amount')+sum(st,'amount'));$('sideMonthRevenue').textContent=money(sum(m,'amount')+sum(sm,'amount'));}
+
+function renderToday(){const day=selectedDay,dayRides=rides.filter(x=>x.date===day).sort((a,b)=>(b.time||'').localeCompare(a.time||'')),sales=shopSales.filter(x=>x.date===day),shopCost=shopExpenses.filter(x=>x.date===day),vehicleCost=expenses.filter(x=>x.date===day);const revenue=sum(dayRides,'amount')+sum(sales,'amount'),cost=sum(dayRides,'fuelCost')+sum(dayRides,'otherExpense')+sum(vehicleCost,'amount')+sum(shopCost,'amount');$('todayDateLabel').textContent=prettyDay(day);$('todayRevenueTotal').textContent=money(revenue);$('todayExpenseTotal').textContent=money(cost);$('todayProfitTotal').textContent=money(revenue-cost);$('todayTripTotal').textContent=dayRides.length;$('todayRidesList').innerHTML=dayRides.length?dayRides.map(rowHTML).join(''):'<div class="empty">No trips recorded for this day.</div>';$('todayShopList').innerHTML=sales.length?sales.map(x=>`<div class="ride"><div class="ride-symbol">🛍</div><div class="ride-info"><b>${safe(x.item)}</b><small>${safe(x.date)} · ${safe(formatTime(x.time))} · Qty ${num(x.quantity)}</small></div><div class="ride-amount"><b>${money(x.amount)}</b></div><div class="actions"><button class="icon-btn" onclick="editShopSale('${x.id}')">✎</button><button class="icon-btn delete" onclick="deleteShopSale('${x.id}')">×</button></div></div>`).join(''):'<div class="empty">No shop sales for this day.</div>'}
+function renderMonthly(){const key=selectedMonth,monthRides=rides.filter(x=>x.date?.slice(0,7)===key),sales=shopSales.filter(x=>x.date?.slice(0,7)===key),shopCost=shopExpenses.filter(x=>x.date?.slice(0,7)===key),vehicleCost=expenses.filter(x=>x.date?.slice(0,7)===key);const revenue=sum(monthRides,'amount')+sum(sales,'amount'),cost=sum(monthRides,'fuelCost')+sum(monthRides,'otherExpense')+sum(vehicleCost,'amount')+sum(shopCost,'amount');$('monthDateLabel').textContent=prettyMonth(key);$('monthRevenueTotal').textContent=money(revenue);$('monthExpenseTotal').textContent=money(cost);$('monthProfitTotal').textContent=money(revenue-cost);$('monthTripTotal').textContent=monthRides.length;const activity=[...monthRides.map(x=>({...x,_kind:'Ride',_label:(x.pickup||'Pickup')+' → '+(x.drop||'Drop'),_amount:x.amount})),...sales.map(x=>({...x,_kind:'Shop sale',_label:x.item,_amount:x.amount}))].sort((a,b)=>(b.date||'').localeCompare(a.date||'')||(b.time||'').localeCompare(a.time||''));$('monthlyActivityList').innerHTML=activity.length?activity.map(x=>`<div class="ride"><div class="ride-symbol">${x._kind==='Ride'?'🚘':'🛍'}</div><div class="ride-info"><b>${safe(x._label)}</b><small>${safe(x.date)} · ${safe(formatTime(x.time))} · ${x._kind}</small></div><div class="ride-amount"><b>${money(x._amount)}</b></div>${x._kind==='Ride'?`<div class="actions"><button class="icon-btn" onclick="editRide('${x.id}')">✎</button><button class="icon-btn delete" onclick="deleteRide('${x.id}')">×</button></div>`:`<div class="actions"><button class="icon-btn" onclick="editShopSale('${x.id}')">✎</button><button class="icon-btn delete" onclick="deleteShopSale('${x.id}')">×</button></div>`}</div>`).join(''):'<div class="empty">No activity recorded for this month.</div>'}
+function renderRides(){const q=($('rideSearch').value||'').toLowerCase(),list=rides.filter(r=>(r.vehicle+' '+r.pickup+' '+r.drop+' '+r.date).toLowerCase().includes(q)).sort((a,b)=>(b.date||'').localeCompare(a.date||'')||(b.time||'').localeCompare(a.time||''));$('allRides').innerHTML=list.length?list.map(rowHTML).join(''):'<div class="empty">No rides found.</div>'}
+$('rideSearch').oninput=renderRides;
+function renderCustomers(){
+ const q=($('customerSearch')?.value||'').toLowerCase();const list=customers.filter(c=>(c.name+' '+(c.phone||'')+' '+(c.address||'')).toLowerCase().includes(q));
+ $('customerCount').textContent=customers.length;$('customerRideCount').textContent=rides.filter(r=>r.customerId).length;$('customerRevenue').textContent=money(sum(rides.filter(r=>r.customerId),'amount'));
+ $('customerRows').innerHTML=list.map(c=>{const cr=rides.filter(r=>r.customerId===c.id);return `<tr><td><b>${safe(c.name)}</b></td><td>${safe(c.phone||'—')}</td><td>${safe(c.address||'—')}</td><td>${cr.length}</td><td>${money(sum(cr,'amount'))}</td><td><button class="icon-btn" onclick="editCustomer('${c.id}')">✎</button> <button class="icon-btn delete" onclick="deleteCustomer('${c.id}')">×</button></td></tr>`}).join('');$('customerEmpty').hidden=list.length>0;
+}
+function renderExpenses(){
+ const filter=$('expenseVehicleFilter').value;const list=expenses.filter(x=>!filter||x.vehicle===filter).sort((a,b)=>b.date.localeCompare(a.date));
+ $('expenseTotal').textContent=money(sum(expenses,'amount'));$('expenseFuel').textContent=money(sum(expenses.filter(x=>x.category==='Fuel'),'amount'));$('expenseMaintenance').textContent=money(sum(expenses.filter(x=>['Service','Repair'].includes(x.category)),'amount'));
+ $('expenseRows').innerHTML=list.map(x=>`<tr><td>${safe(x.date)}</td><td>${safe(x.vehicle)}</td><td><span class="tag expense">${safe(x.category)}</span></td><td>${safe(x.details||'—')}</td><td>${money(x.amount)}</td><td><button class="icon-btn" onclick="editExpense('${x.id}')">✎</button> <button class="icon-btn delete" onclick="deleteExpense('${x.id}')">×</button></td></tr>`).join('');$('expenseEmpty').hidden=list.length>0;
+}
+function renderFilters(){const f=$('filterFrom').value,t=$('filterTo').value,inRange=x=>(!f||x.date>=f)&&(!t||x.date<=t),list=rides.filter(inRange),sales=shopSales.filter(inRange),shopCosts=shopExpenses.filter(inRange),vehicleCosts=expenses.filter(inRange),rev=sum(list,'amount')+sum(sales,'amount'),cost=sum(list,'fuelCost')+sum(list,'otherExpense')+sum(vehicleCosts,'amount')+sum(shopCosts,'amount');$('filterCount').textContent=list.length;$('filterRevenue').textContent=money(rev);$('filterExpenses').textContent=money(cost);$('filterProfit').textContent=money(rev-cost);$('filteredRides').innerHTML=list.length?list.map(rowHTML).join(''):'<div class="empty">No rides in this date range. Shop sales are included in totals.</div>'}
+$('filterFrom').onchange=renderFilters;$('filterTo').onchange=renderFilters;$('clearFilters').onclick=()=>{$('filterFrom').value='';$('filterTo').value='';renderFilters()};
+function renderSettings(){$('settingMileage').value=num(fuelSettings.mileage)||30;$('settingFuelPrice').value=num(fuelSettings.fuelPrice)||100}
+$('saveSettings').onclick=()=>{const mileage=num($('settingMileage').value),fuelPrice=num($('settingFuelPrice').value);if(mileage<=0){alert('Enter a mileage greater than zero.');return}if(fuelPrice<0){alert('Petrol price cannot be negative.');return}fuelSettings={mileage,fuelPrice,confirmed:true};persist();toast('Mileage and petrol settings saved')};
+function openCustomer(c=null){$('modalRoot').innerHTML=`<div class="modal-bg" id="customerBg"><form class="modal small" id="customerForm"><div class="modal-head"><div><h2>${c?'Edit Customer':'Add Customer'}</h2><p>Customer details for vehicle trips only.</p></div><button type="button" class="icon-btn" onclick="closeModal()">×</button></div><div class="form-grid"><label class="field full">Customer Name<input id="cName" required value="${safe(c?.name||'')}" placeholder="Full name"></label><label class="field full">Phone Number<input id="cPhone" type="tel" value="${safe(c?.phone||'')}" placeholder="Mobile number"></label><label class="field full">Address<input id="cAddress" value="${safe(c?.address||'')}" placeholder="Area / address"></label><label class="field full">Notes<input id="cNotes" value="${safe(c?.notes||'')}" placeholder="Optional notes"></label></div><div class="modal-actions"><button type="button" class="btn btn-outline" onclick="closeModal()">Cancel</button><button class="btn btn-primary">Save Customer</button></div></form></div>`;$('cName').focus();$('customerForm').onsubmit=e=>{e.preventDefault();const obj={id:c?.id||crypto.randomUUID(),name:$('cName').value.trim(),phone:$('cPhone').value.trim(),address:$('cAddress').value.trim(),notes:$('cNotes').value.trim()};if(c)customers=customers.map(x=>x.id===obj.id?obj:x);else customers.push(obj);persist();closeModal();render();toast('Customer saved')};$('customerBg').onclick=e=>{if(e.target.id==='customerBg')closeModal()}}
+window.editCustomer=id=>openCustomer(customers.find(c=>c.id===id));window.deleteCustomer=id=>{if(confirm('Delete this customer? Ride history will remain.')){customers=customers.filter(c=>c.id!==id);persist();render();toast('Customer deleted')}};
+function openExpense(x=null){const opts=vehicles.map(v=>`<option value="${safe(v.name)}" ${x?.vehicle===v.name?'selected':''}>${safe(v.name)}</option>`).join('');$('modalRoot').innerHTML=`<div class="modal-bg" id="expenseBg"><form class="modal small" id="expenseForm"><div class="modal-head"><div><h2>${x?'Edit Vehicle Expense':'Add Vehicle Expense'}</h2><p>Record costs for your vehicles.</p></div><button type="button" class="icon-btn" onclick="closeModal()">×</button></div><div class="form-grid"><label class="field full">Vehicle<select id="eVehicle" required>${opts}</select></label><label class="field">Category<select id="eCategory"><option>Fuel</option><option>Service</option><option>Repair</option><option>Permit</option><option>Insurance</option><option>Other</option></select></label><label class="field">Date<input id="eDate" type="date" required value="${x?.date||today()}"></label><label class="field full">Amount (₹)<input id="eAmount" type="number" min="0.01" step=".01" required value="${x?.amount??''}"></label><label class="field full">Details<input id="eDetails" value="${safe(x?.details||'')}" placeholder="Fuel station, service details, etc."></label></div><div class="modal-actions"><button type="button" class="btn btn-outline" onclick="closeModal()">Cancel</button><button class="btn btn-primary">Save Expense</button></div></form></div>`;$('eCategory').value=x?.category||'Fuel';$('expenseForm').onsubmit=e=>{e.preventDefault();const obj={id:x?.id||crypto.randomUUID(),vehicle:$('eVehicle').value,category:$('eCategory').value,date:$('eDate').value,amount:num($('eAmount').value),details:$('eDetails').value.trim()};if(x)expenses=expenses.map(z=>z.id===obj.id?obj:z);else expenses.push(obj);persist();closeModal();render();toast('Vehicle expense saved')};$('expenseBg').onclick=e=>{if(e.target.id==='expenseBg')closeModal()}}
+window.editExpense=id=>openExpense(expenses.find(x=>x.id===id));window.deleteExpense=id=>{if(confirm('Delete this expense?')){expenses=expenses.filter(x=>x.id!==id);persist();render();toast('Expense deleted')}};
+function renderShop(){const qs=($('shopSaleSearch')?.value||'').toLowerCase(),qe=($('shopExpenseSearch')?.value||'').toLowerCase();const ss=shopSales.filter(x=>(x.item+' '+x.notes+' '+x.date).toLowerCase().includes(qs)).sort((a,b)=>(b.date||'').localeCompare(a.date||'')||(b.time||'').localeCompare(a.time||''));const se=shopExpenses.filter(x=>(x.name+' '+x.category+' '+x.date).toLowerCase().includes(qe)).sort((a,b)=>b.date.localeCompare(a.date));$('shopSalesRows').innerHTML=ss.map(x=>`<tr><td>${safe(x.date)} ${safe(formatTime(x.time))}</td><td><b>${safe(x.item)}</b></td><td>${num(x.quantity)}</td><td>${safe(x.notes||'—')}</td><td>${money(x.amount)}</td><td><button class="icon-btn" onclick="editShopSale('${x.id}')">✎</button> <button class="icon-btn delete" onclick="deleteShopSale('${x.id}')">×</button></td></tr>`).join('');$('shopExpenseRows').innerHTML=se.map(x=>`<tr><td>${safe(x.date)}</td><td><b>${safe(x.name)}</b></td><td>${num(x.quantity||1)}</td><td>${safe(x.category||'Other')}</td><td>${money(x.amount)}</td><td><button class="icon-btn" onclick="editShopExpense('${x.id}')">✎</button> <button class="icon-btn delete" onclick="deleteShopExpense('${x.id}')">×</button></td></tr>`).join('');$('shopSalesEmpty').hidden=ss.length>0;$('shopExpenseEmpty').hidden=se.length>0;const rev=sum(shopSales,'amount'),cost=sum(shopExpenses,'amount');$('shopSalesTotal').textContent=money(rev);$('shopExpensesTotal').textContent=money(cost);$('shopProfitTotal').textContent=money(rev-cost)}
+function openShopSale(x=null){$('modalRoot').innerHTML=`<div class="modal-bg" id="shopSaleBg"><form class="modal small" id="shopSaleForm"><div class="modal-head"><div><h2>${x?'Edit Shop Sale':'Add Shop Sale'}</h2><p>Shop transactions only. This will not create a vehicle customer.</p></div><button type="button" class="icon-btn" onclick="closeModal()">×</button></div><div class="form-grid"><label class="field full">Product / Item Name<input id="ssItem" required value="${safe(x?.item||'')}" placeholder="Product name"></label><label class="field">Quantity<input id="ssQty" type="number" min="0.01" step=".01" required value="${x?.quantity??1}"></label><label class="field">Sale Amount (₹)<input id="ssAmount" type="number" min="0" step=".01" required value="${x?.amount??''}"></label><label class="field">Date<input id="ssDate" type="date" required value="${x?.date||today()}"></label><label class="field">Time<input id="ssTime" type="time" value="${x?.time||new Date().toTimeString().slice(0,5)}"></label><label class="field full">Notes<input id="ssNotes" value="${safe(x?.notes||'')}" placeholder="Optional notes"></label></div><div class="modal-actions"><button type="button" class="btn btn-outline" onclick="closeModal()">Cancel</button><button class="btn btn-primary">Save Sale</button></div></form></div>`;$('shopSaleForm').onsubmit=e=>{e.preventDefault();const obj={id:x?.id||crypto.randomUUID(),item:$('ssItem').value.trim(),quantity:num($('ssQty').value),amount:num($('ssAmount').value),date:$('ssDate').value,time:$('ssTime').value,notes:$('ssNotes').value.trim()};if(x)shopSales=shopSales.map(z=>z.id===obj.id?obj:z);else shopSales.push(obj);persist();closeModal();render();toast('Shop sale saved')};$('shopSaleBg').onclick=e=>{if(e.target.id==='shopSaleBg')closeModal()}}
+function openShopExpense(x=null){$('modalRoot').innerHTML=`<div class="modal-bg" id="shopExpenseBg"><form class="modal small" id="shopExpenseForm"><div class="modal-head"><div><h2>${x?'Edit Shop Expense':'Add Shop Expense'}</h2><p>Record shop purchases and operating costs separately.</p></div><button type="button" class="icon-btn" onclick="closeModal()">×</button></div><div class="form-grid"><label class="field full">Expense Name<input id="seName" required value="${safe(x?.name||'')}" placeholder="Stock purchase, rent, electricity…"></label><label class="field">Category<select id="seCategory"><option>Stock Purchase</option><option>Rent</option><option>Electricity</option><option>Transport</option><option>Salary</option><option>Other</option></select></label><label class="field">Quantity<input id="seQty" type="number" min="0" step=".01" value="${x?.quantity??1}"></label><label class="field">Amount (₹)<input id="seAmount" type="number" min="0" step=".01" required value="${x?.amount??''}"></label><label class="field">Date<input id="seDate" type="date" required value="${x?.date||today()}"></label><label class="field full">Notes<input id="seNotes" value="${safe(x?.notes||'')}" placeholder="Optional details"></label></div><div class="modal-actions"><button type="button" class="btn btn-outline" onclick="closeModal()">Cancel</button><button class="btn btn-primary">Save Expense</button></div></form></div>`;$('seCategory').value=x?.category||'Stock Purchase';$('shopExpenseForm').onsubmit=e=>{e.preventDefault();const obj={id:x?.id||crypto.randomUUID(),name:$('seName').value.trim(),category:$('seCategory').value,quantity:num($('seQty').value),amount:num($('seAmount').value),date:$('seDate').value,notes:$('seNotes').value.trim()};if(x)shopExpenses=shopExpenses.map(z=>z.id===obj.id?obj:z);else shopExpenses.push(obj);persist();closeModal();render();toast('Shop expense saved')};$('shopExpenseBg').onclick=e=>{if(e.target.id==='shopExpenseBg')closeModal()}}
+window.editShopSale=id=>openShopSale(shopSales.find(x=>x.id===id));window.deleteShopSale=id=>{if(confirm('Delete this shop sale?')){shopSales=shopSales.filter(x=>x.id!==id);persist();render();toast('Shop sale deleted')}};window.editShopExpense=id=>openShopExpense(shopExpenses.find(x=>x.id===id));window.deleteShopExpense=id=>{if(confirm('Delete this shop expense?')){shopExpenses=shopExpenses.filter(x=>x.id!==id);persist();render();toast('Shop expense deleted')}};
+$('addShopSaleBtn').onclick=()=>openShopSale();$('addShopExpenseBtn').onclick=()=>openShopExpense();$('shopSaleSearch').oninput=renderShop;$('shopExpenseSearch').oninput=renderShop;
+function refreshExpenseVehicleFilter(){const el=$('expenseVehicleFilter');if(!el)return;const old=el.value;el.innerHTML='<option value="">All vehicles</option>'+vehicles.map(v=>`<option value="${safe(v.name)}">${safe(v.name)}</option>`).join('');el.value=old}
+$('addCustomerBtn').onclick=()=>openCustomer();$('customerSearch').oninput=renderCustomers;$('addExpenseBtn').onclick=()=>openExpense();$('expenseVehicleFilter').onchange=renderExpenses;
+function openProfile(){
+ let editing=false;
+ $('sidebar')?.classList.remove('open');$('scrim')?.classList.remove('show');
+ const ICONS={
+  user:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>',
+  phone:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.8 2z"/></svg>',
+  mail:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>'
+ };
+ const initials=n=>(String(n||'').trim().split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0].toUpperCase()).join(''))||'TSY';
+ const draw=()=>{
+  const p=accountProfile||{firstName:'',phone:'',email:''};
+  const mk=today().slice(0,7),monthRev=sum(rides.filter(r=>r.date?.slice(0,7)===mk),'amount')+sum(shopSales.filter(s=>s.date?.slice(0,7)===mk),'amount');
+  const sync=($('cloudStatus')?.textContent||'Checking…').trim(),syncOk=/connected|synced|ready/i.test(sync);
+  const row=(icon,label,val,input)=>`<div class="pf-item"><div class="pf-icon">${ICONS[icon]}</div><div>${editing?`<label class="field">${label}${input}</label>`:`<small>${label}</small><b class="${val?'':'muted'}">${val?safe(val):'Not added yet'}</b>`}</div></div>`;
+  $('modalRoot').innerHTML=`<div class="modal-bg profile-bg" id="profileBg"><form class="modal profile-card" id="profileForm" novalidate>
+   <aside class="pf-side">
+    <div class="pf-avatar">${safe(initials(p.firstName))}</div>
+    <div class="pf-who"><div class="pf-name">${p.firstName?safe(p.firstName):'Your Name'}</div>
+     <div class="pf-role">${({'google.com':'Signed in with Google','phone':'Signed in with mobile','password':'Signed in with email'})[window.tsyAuthMethod]||'Business Owner · TSY Diary'}</div>
+     <div class="pf-sync ${syncOk?'ok':''}" title="${safe(sync)}"><i></i><span>${safe(sync)}</span></div></div>
+    <button type="button" class="icon-btn pf-close" id="closeProfile" aria-label="Close">×</button>
+    <div class="pf-stats">
+     <div class="pf-stat"><b>${rides.length}</b><span>Trips</span></div>
+     <div class="pf-stat"><b>${customers.length}</b><span>Customers</span></div>
+     <div class="pf-stat"><b>${money(monthRev)}</b><span>This month</span></div>
+    </div>
+   </aside>
+   <section class="pf-main">
+    <div class="pf-head"><h2>${editing?'Edit Profile':'Profile Details'}</h2><p>${editing?'Update your details and save the changes.':'Your contact information.'}</p></div>
+    <div class="pf-body">
+     ${row('user','Full Name',p.firstName,`<input id="profileFirstName" required maxlength="60" value="${safe(p.firstName||'')}" placeholder="Enter your full name" autocomplete="name">`)}
+     ${row('phone','Phone Number',p.phone,`<input id="profilePhone" type="tel" inputmode="tel" maxlength="15" value="${safe(p.phone||'')}" placeholder="10-digit mobile number" autocomplete="tel">`)}
+     ${row('mail','Email Address',p.email,`<input id="profileEmail" type="email" maxlength="120" value="${safe(p.email||'')}" placeholder="name@example.com" autocomplete="email">`)}
+     ${editing?'<div class="pf-error" id="profileError" hidden></div>':''}
+    </div>
+    <div class="pf-foot">${editing
+     ?`<button type="button" class="btn btn-outline" id="profileCancel">Cancel</button><button type="submit" class="btn btn-primary">Save Changes</button>`
+     :`<button type="button" class="btn btn-outline" id="profileDone">Close</button><button type="button" class="btn btn-primary" id="profileEdit">✎ Edit Profile</button>`}</div>
+   </section>
+  </form></div>`;
+  $('closeProfile').onclick=closeModal;
+  $('profileBg').onclick=e=>{if(e.target.id==='profileBg')closeModal()};
+  if(editing){
+   $('profileCancel').onclick=()=>{editing=false;draw()};
+   setTimeout(()=>$('profileFirstName')?.focus(),50);
+   $('profileForm').onsubmit=e=>{e.preventDefault();
+    const name=$('profileFirstName').value.trim(),phone=$('profilePhone').value.trim(),email=$('profileEmail').value.trim(),err=$('profileError');
+    const fail=(msg,id)=>{err.textContent=msg;err.hidden=false;$(id).focus()};
+    if(!name)return fail('Please enter your name.','profileFirstName');
+    if(phone&&!/^\+?[0-9 ]{10,15}$/.test(phone))return fail('Enter a valid phone number (10 digits).','profilePhone');
+    if(email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return fail('Enter a valid email address.','profileEmail');
+    accountProfile={firstName:name,phone,email};localStorage.setItem('tsy_profile',JSON.stringify(accountProfile));persist();
+    editing=false;draw();toast('Profile saved');
+   };
+  }else{
+   $('profileDone').onclick=closeModal;
+   $('profileEdit').onclick=()=>{editing=true;draw()};
+  }
+ };
+ draw();
+}
+
+const BILL_FOOTER_CSS='.bill-footer{border-top:1px solid #e8d88f;margin-top:10px;padding-top:7px;text-align:center;color:#777;line-height:1.5}.bill-enquiry{font-size:9px;color:#555}.bill-enquiry b{color:#222}.bill-copy{font-size:7px;color:#999;margin-top:2px}';
+function filterBillRange(){const f=$('filterFrom').value,t=$('filterTo').value;return{from:f,to:t,label:(f?prettyDay(f):'All dates')+' to '+(t?prettyDay(t):'Present'),file:(f||'start')+'-to-'+(t||'today')}}
+function dayBillRange(){return{from:selectedDay,to:selectedDay,label:prettyDay(selectedDay),file:selectedDay}}
+function monthBillRange(){return{from:selectedMonth+'-01',to:selectedMonth+'-31',label:prettyMonth(selectedMonth),file:selectedMonth}}
+function selectedBillRides(range=filterBillRange()){
+ return rides.filter(r=>(!range.from||r.date>=range.from)&&(!range.to||r.date<=range.to)).sort((a,b)=>(a.date||'').localeCompare(b.date||'')||(a.time||'').localeCompare(b.time||''));
+}
+function makeBillPages(range=filterBillRange()){
+ const list=selectedBillRides(range),chunks=[];for(let i=0;i<list.length;i+=10)chunks.push(list.slice(i,i+10));if(!chunks.length)chunks.push([]);
+ const totFare=sum(list,'amount'),totCost=list.reduce((s,r)=>s+num(r.fuelCost)+num(r.otherExpense),0),totKm=list.reduce((s,r)=>s+num(r.distance),0);
+ return chunks.map((chunk,index)=>`<section class="bill-page"><header class="bill-header"><img class="bill-logo" src="logo.png" alt="TSY Diary logo"><div><div class="bill-brand">TSY Diary</div><div class="bill-subtitle">VEHICLE TRIP STATEMENT</div></div></header><div class="bill-meta"><span><b>Period:</b> ${safe(range.label)}</span><span><b>Trips:</b> ${list.length} · <b>Page:</b> ${index+1} / ${chunks.length}</span></div>${chunk.map((r,i)=>{const cost=num(r.fuelCost)+num(r.otherExpense),profit=num(r.amount)-cost;return `<article class="bill-trip"><div class="bill-trip-top"><b>TRIP ${index*10+i+1}</b><span>${safe(r.date?prettyDay(r.date):'')} · ${safe(formatTime(r.time))}</span></div><div class="bill-route">${safe(r.pickup||'Pickup')} &nbsp; → &nbsp; ${safe(r.drop||'Drop')}</div><div class="bill-trip-grid"><div><small>Distance</small><b>${num(r.distance).toFixed(1)} KM</b></div><div><small>Pickup / Drop KM</small><b>${num(r.pickupKm)} / ${num(r.dropKm)}</b></div><div><small>Trip Fare</small><b>${money(r.amount)}</b></div><div><small>Fuel + Other</small><b>${money(cost)}</b></div><div><small>Net Profit</small><b>${money(profit)}</b></div></div></article>`}).join('')}${index===chunks.length-1?`<div class="bill-total"><div><small>Total Distance</small><b>${totKm.toFixed(1)} KM</b></div><div><small>Total Fare</small><b>${money(totFare)}</b></div><div><small>Total Fuel + Other</small><b>${money(totCost)}</b></div><div><small>Total Net Profit</small><b>${money(totFare-totCost)}</b></div></div>`:''}<footer class="bill-footer"><div class="bill-enquiry">For more enquiry: <b>tsydiarysupport@gmail.com</b></div><div class="bill-copy">© ${new Date().getFullYear()} TSY Diary. All rights reserved. · Generated ${safe(prettyDay(today()))} · Page ${index+1} of ${chunks.length}</div></footer></section>`).join('');
+}
+async function downloadBill(range){
+ if(!selectedBillRides(range).length){toast('No trips found for '+range.label);return}
+ if(!window.html2canvas){toast('Image export library did not load. Use Print / PDF.');return}
+ const holder=document.createElement('div');holder.style.cssText='position:fixed;left:-20000px;top:0;width:794px;background:#fff';holder.innerHTML=makeBillPages(range);document.body.appendChild(holder);
+ try{const pages=[...holder.querySelectorAll('.bill-page')];for(let i=0;i<pages.length;i++){const canvas=await html2canvas(pages[i],{scale:2,backgroundColor:'#ffffff',useCORS:true});const a=document.createElement('a');a.download=`TSY-Diary-Bill-${range.file}${pages.length>1?'-page-'+(i+1):''}.png`;a.href=canvas.toDataURL('image/png');a.click()}toast('Bill downloaded')}catch(e){console.error(e);toast('Could not create image. Use Print / PDF.')}finally{holder.remove()}
+}
+function printBill(range){
+ if(!selectedBillRides(range).length){toast('No trips found for '+range.label);return}
+ const html=makeBillPages(range),w=window.open('','_blank');if(!w){toast('Allow pop-ups to print the bill');return}
+ w.document.write(`<!doctype html><html><head><title>TSY Diary Bill - ${safe(range.label)}</title><style>@page{size:A4 portrait;margin:0}*{box-sizing:border-box}.bill-page{width:210mm;height:297mm;padding:9mm 10mm;background:#fff;color:#222;font-family:Arial,sans-serif;page-break-after:always;display:flex;flex-direction:column}.bill-header{display:flex;align-items:center;gap:16px;border-bottom:3px solid #e3b51b;padding-bottom:12px;margin-bottom:12px}.bill-logo{width:68px;height:68px;object-fit:contain}.bill-brand{font-size:24px;font-weight:800}.bill-subtitle{font-size:10px;color:#777;margin-top:4px}.bill-meta{display:flex;justify-content:space-between;font-size:10px;margin:10px 0 13px}.bill-trip{border:1px solid #e8d88f;border-left:5px solid #e3b51b;border-radius:7px;padding:9px 10px;margin-bottom:8px;break-inside:avoid}.bill-trip-top{display:flex;justify-content:space-between;font-size:9px;color:#666;margin-bottom:6px}.bill-route{font-size:12px;font-weight:700;margin-bottom:7px}.bill-trip-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.bill-trip-grid div{background:#fff9df;padding:6px;border-radius:4px}.bill-trip-grid small{display:block;font-size:7px;color:#777;margin-bottom:3px}.bill-trip-grid b{font-size:9px}.bill-total{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:#101b2d;color:#fff;border-radius:7px;padding:9px 10px;margin-top:4px}.bill-total small{display:block;font-size:7px;color:#c5cedb;margin-bottom:3px}.bill-total b{font-size:10px;color:#ffd84d}.bill-footer{margin-top:auto !important}${BILL_FOOTER_CSS}<\/style><\/head><body>${html}<script>window.onload=()=>window.print()<\/script><\/body><\/html>`);w.document.close();
+}
+$('downloadTripBill').onclick=()=>downloadBill(filterBillRange());
+$('printTripBill').onclick=()=>printBill(filterBillRange());
+$('todayBillDownload').onclick=()=>downloadBill(dayBillRange());
+$('todayBillPrint').onclick=()=>printBill(dayBillRange());
+$('monthBillDownload').onclick=()=>downloadBill(monthBillRange());
+$('monthBillPrint').onclick=()=>printBill(monthBillRange());
+
+function render(){renderTop();renderDashboard();renderToday();renderMonthly();renderRides();renderShop();renderCustomers();refreshExpenseVehicleFilter();renderExpenses();renderFilters();renderSettings()}
+// Ensure dynamically-rendered inline controls always resolve their handlers.
+function openRide(r=null){
+  editingRide=r;
+  const isEdit=!!r;
+  const dateValue=(r && /^\d{4}-\d{2}-\d{2}$/.test(String(r.date||'')))?String(r.date):today();
+  const timeValue=(r && /^([01]\d|2[0-3]):[0-5]\d$/.test(String(r.time||'')))?String(r.time):new Date().toTimeString().slice(0,5);
+  const pickupValue=(r && r.pickupKm!==undefined && r.pickupKm!==null)?String(r.pickupKm):'';
+  const dropValue=(r && r.dropKm!==undefined && r.dropKm!==null)?String(r.dropKm):'';
+  const amountValue=(r && r.amount!==undefined && r.amount!==null)?String(r.amount):'';
+  const pickupText=safe(r && r.pickup ? r.pickup : '');
+  const dropText=safe(r && r.drop ? r.drop : '');
+  const titleText=isEdit?'Edit Ride':'Add New Ride';
+  const markup=`
+    <div class="modal-bg" id="rideBg">
+      <form class="modal" id="rideForm">
+        <div class="modal-head">
+          <div><h2>${titleText}</h2><p>Enter trip details. Fuel cost and estimated profit calculate automatically.</p></div>
+          <button type="button" class="icon-btn" id="rideCloseBtn" aria-label="Close">×</button>
+        </div>
+        <div class="form-grid">
+          <label class="field">Pickup Location<input id="fPickup" required placeholder="Starting location" value="${pickupText}"></label>
+          <label class="field">Drop Location<input id="fDrop" required placeholder="Destination" value="${dropText}"></label>
+          <label class="field">Pickup KM<input id="fPickupKm" type="number" inputmode="decimal" min="0" step="0.1" required placeholder="e.g. 12450" value="${safe(pickupValue)}"></label>
+          <label class="field">Drop KM<input id="fDropKm" type="number" inputmode="decimal" min="0" step="0.1" required placeholder="e.g. 12480" value="${safe(dropValue)}"></label>
+          <label class="field">Date<input id="fDate" type="date" required value="${safe(dateValue)}"></label>
+          <label class="field">Time<input id="fTime" type="time" required value="${safe(timeValue)}"></label>
+          <label class="field">Ride Amount (₹)<input id="fAmount" type="number" inputmode="decimal" min="0" step="0.01" required placeholder="e.g. 500" value="${safe(amountValue)}"></label>
+        </div>
+        <div class="calc">
+          <div><span>Distance travelled</span><b id="calcDistance">0 KM</b></div>
+          <div><span>Petrol required</span><b id="calcPetrol">0 L</b></div>
+          <div><span>Petrol expense</span><b id="calcFuel">₹0</b></div>
+          <div><span>Estimated profit</span><b id="calcProfit" class="positive">₹0</b></div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline" id="rideCancelBtn">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Ride</button>
+        </div>
+      </form>
+    </div>`;
+  $('modalRoot').innerHTML=markup;
+  ['fPickupKm','fDropKm','fAmount'].forEach(id=>$(id).addEventListener('input',calc));
+  $('rideForm').addEventListener('submit',saveRide);
+  $('rideCloseBtn').addEventListener('click',closeModal);
+  $('rideCancelBtn').addEventListener('click',closeModal);
+  $('rideBg').addEventListener('click',e=>{if(e.target.id==='rideBg')closeModal()});
+  calc();
+  document.body.classList.add('modal-open');
+  setTimeout(()=>{const f=$('fPickup');if(f&&!isEdit)f.focus()},60);
+}
+function calc(){const distance=Math.max(0,num($('fDropKm').value)-num($('fPickupKm').value)),petrol=num(fuelSettings.mileage)>0?distance/num(fuelSettings.mileage):0,fuel=petrol*num(fuelSettings.fuelPrice),profit=num($('fAmount').value)-fuel;$('calcDistance').textContent=distance.toFixed(1)+' KM';$('calcPetrol').textContent=petrol.toFixed(2)+' L';$('calcFuel').textContent=money(fuel);$('calcProfit').textContent=money(profit);$('calcProfit').className=profit>=0?'positive':'negative'}
+function saveRide(e){e.preventDefault();const btn=e.target.querySelector('button[type=submit]');if(btn&&btn.disabled)return;if(!$('fPickup').value.trim()||!$('fDrop').value.trim()){alert('Please enter pickup and drop locations.');return}if(btn)btn.disabled=true;setTimeout(()=>{if(btn&&btn.isConnected)btn.disabled=false},800);const wasEditing=!!editingRide,pickupKm=num($('fPickupKm').value),dropKm=num($('fDropKm').value);if(dropKm<pickupKm){alert('Drop KM cannot be less than Pickup KM.');return}const distance=dropKm-pickupKm,petrol=num(fuelSettings.mileage)>0?distance/num(fuelSettings.mileage):0,fuelCost=petrol*num(fuelSettings.fuelPrice),obj={id:editingRide?.id||crypto.randomUUID(),customerId:'',vehicle:'Ride',pickup:$('fPickup').value.trim(),drop:$('fDrop').value.trim(),pickupKm,dropKm,distance,date:$('fDate').value,time:$('fTime').value,amount:num($('fAmount').value),otherExpense:editingRide?.otherExpense||0,notes:editingRide?.notes||'',mileage:num(fuelSettings.mileage),fuelPrice:num(fuelSettings.fuelPrice),petrolLitres:petrol,fuelCost};if(wasEditing)rides=rides.map(x=>x.id===obj.id?obj:x);else rides.push(obj);persist();closeModal();render();toast(wasEditing?'Ride updated':'New ride saved')}
+
+window.editRide=id=>openRide(rides.find(x=>x.id===id));window.deleteRide=id=>{if(confirm('Delete this ride permanently?')){rides=rides.filter(x=>x.id!==id);persist();render();toast('Ride deleted')}};
+function closeModal(){ const root=$('modalRoot'); if(root) root.innerHTML=''; editingRide=null; document.body.classList.remove('modal-open'); }
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('modalRoot')&&$('modalRoot').children.length)closeModal()});
+new MutationObserver(()=>document.body.classList.toggle('modal-open',!!$('modalRoot').children.length)).observe($('modalRoot'),{childList:true});
+window.closeModal=closeModal;
+window.tsyLoadCloudData=data=>{
+  const arr=(value,fallback)=>Array.isArray(value)?value:fallback;
+  accountProfile=(data&&data.profile&&typeof data.profile==='object')?{firstName:String(data.profile.firstName||''),phone:String(data.profile.phone||''),email:String(data.profile.email||'')}:accountProfile;
+  rides=arr(data?.rides,[]);customers=arr(data?.customers,[]);expenses=arr(data?.expenses,[]);
+  vehicles=arr(data?.vehicles,vehicles);shopSales=arr(data?.shopSales,[]);shopExpenses=arr(data?.shopExpenses,[]);
+  fuelSettings=(data?.fuelSettings&&typeof data.fuelSettings==='object')?data.fuelSettings:fuelSettings;
+  localStorage.setItem('tsy_profile',JSON.stringify(accountProfile));
+  localStorage.setItem('tsy_rides',JSON.stringify(rides));localStorage.setItem('tsy_customers',JSON.stringify(customers));
+  localStorage.setItem('tsy_vehicle_expenses',JSON.stringify(expenses));localStorage.setItem('tsy_vehicles',JSON.stringify(vehicles));
+  localStorage.setItem('tsy_fuel_settings',JSON.stringify(fuelSettings));localStorage.setItem('tsy_shop_sales',JSON.stringify(shopSales));
+  localStorage.setItem('tsy_shop_expenses',JSON.stringify(shopExpenses));render();
+};
+/* ---------- Excel export (Filters page) ---------- */
+function downloadFile(name,content,type){const blob=new Blob([content],{type});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+function stamp(){const d=new Date();return today()+'_'+String(d.getHours()).padStart(2,'0')+String(d.getMinutes()).padStart(2,'0')}
+function csvCell(v){if(v===null||v===undefined)return '';if(typeof v==='number')return String(Math.round(v*100)/100);let s=String(v);if(/^[=+\-@\t\r]/.test(s))s="'"+s;return /[",\n\r]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s}
+function toCSV(headers,rows){return '﻿'+[headers.map(csvCell).join(','),...rows.map(r=>r.map(csvCell).join(','))].join('\r\n')}
+const byDate=(a,b)=>(a.date||'').localeCompare(b.date||'')||(a.time||'').localeCompare(b.time||'');
+const customerName=id=>(customers.find(c=>c.id===id)||{}).name||'';
+const exporters={
+ trips:list=>toCSV(['Date','Time','Pickup','Drop','Pickup KM','Drop KM','Distance KM','Petrol (L)','Fuel Cost (₹)','Other Expense (₹)','Ride Amount (₹)','Profit (₹)','Customer','Notes'],
+   [...list].sort(byDate).map(r=>[r.date,formatTime(r.time),r.pickup,r.drop,num(r.pickupKm),num(r.dropKm),num(r.distance??(num(r.dropKm)-num(r.pickupKm))),num(r.petrolLitres),num(r.fuelCost),num(r.otherExpense),num(r.amount),num(r.amount)-num(r.fuelCost)-num(r.otherExpense),customerName(r.customerId),r.notes||''])),
+};
+$('exportFilteredTrips').onclick=()=>{const f=$('filterFrom').value,t=$('filterTo').value,list=rides.filter(x=>(!f||x.date>=f)&&(!t||x.date<=t));if(!list.length){toast('No trips found in this date range');return}downloadFile(`TSY-Diary-Trips-${f||'start'}-to-${t||'today'}.csv`,exporters.trips(list),'text/csv;charset=utf-8');toast(list.length+' trips exported')};
+
+/* ---------- First-time setup: petrol price & mileage ---------- */
+function setupNeeded(){return !(fuelSettings&&fuelSettings.confirmed)&&!localStorage.getItem('tsy_setup_skipped')}
+function openFuelSetup(){
+ if(!setupNeeded()||$('setupForm'))return;
+ if($('modalRoot').children.length){setTimeout(openFuelSetup,1500);return}
+ const price=num(fuelSettings?.fuelPrice)||100,mileage=num(fuelSettings?.mileage)||30;
+ $('modalRoot').innerHTML=`<div class="modal-bg setup-bg" id="setupBg"><form class="modal setup-card" id="setupForm" novalidate>
+  <div class="setup-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 22V5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v17"/><path d="M2 22h13"/><path d="M14 9h2a2 2 0 0 1 2 2v5a1.5 1.5 0 0 0 3 0V8l-3-3"/><path d="M6 8h5"/></svg></div>
+  <h2>Set up your vehicle</h2>
+  <p class="setup-sub">Enter your fuel price and mileage. TSY Diary uses them to calculate fuel cost and profit for every trip.</p>
+  <div class="setup-grid">
+   <label class="setup-field"><span>Petrol / diesel price</span><div class="setup-input"><input id="setupPrice" type="number" inputmode="decimal" min="0.01" step="0.01" value="${price}"><em>₹ / L</em></div></label>
+   <label class="setup-field"><span>Vehicle mileage</span><div class="setup-input"><input id="setupMileage" type="number" inputmode="decimal" min="0.1" step="0.1" value="${mileage}"><em>KM / L</em></div></label>
+  </div>
+  <div class="setup-preview" id="setupPreview"></div>
+  <div class="setup-error" id="setupError" hidden></div>
+  <div class="setup-actions"><button type="button" class="btn btn-outline" id="setupSkip">Skip for now</button><button type="submit" class="btn btn-primary">Save &amp; Continue</button></div>
+  <p class="setup-note">You can change these anytime in <b>Settings</b>.</p>
+ </form></div>`;
+ const preview=()=>{const pr=num($('setupPrice').value),mi=num($('setupMileage').value);$('setupPreview').innerHTML=pr>0&&mi>0?`Fuel cost per KM: <b>${money(pr/mi)}</b> &nbsp;·&nbsp; 100 KM trip: <b>${money(100*pr/mi)}</b>`:'Enter both values to see your fuel cost per KM.'};
+ ['setupPrice','setupMileage'].forEach(id=>$(id).addEventListener('input',()=>{$(id).classList.remove('invalid');$('setupError').hidden=true;preview()}));
+ preview();setTimeout(()=>$('setupPrice')?.select(),80);
+ const fail=(id,msg)=>{$(id).classList.add('invalid');$('setupError').textContent=msg;$('setupError').hidden=false;$(id).focus()};
+ $('setupForm').onsubmit=e=>{e.preventDefault();const pr=num($('setupPrice').value),mi=num($('setupMileage').value);
+  if(!(pr>0))return fail('setupPrice','Please enter your petrol / diesel price per litre.');
+  if(!(mi>0))return fail('setupMileage','Please enter your vehicle mileage (KM per litre).');
+  fuelSettings={mileage:mi,fuelPrice:pr,confirmed:true};persist();closeModal();render();toast('Vehicle settings saved')};
+ $('setupSkip').onclick=()=>{localStorage.setItem('tsy_setup_skipped','1');closeModal();toast('You can set this later in Settings')};
+}
+window.tsyMaybeAskSetup=()=>setTimeout(openFuelSetup,400);
+
+render();
+setInterval(()=>{renderTop();renderDashboard()},30000);
+</script>
+<div id="cloudStatus" style="position:fixed;left:12px;bottom:10px;font-size:10px;color:#8b6900;background:#fff8d9;border:1px solid #f0df9b;padding:5px 8px;border-radius:7px;z-index:10">Connecting cloud…</div>
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+<script type="module">import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { getAnalytics, isSupported } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-analytics.js";
+import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import { getFirestore, doc, setDoc, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+const status=document.getElementById('cloudStatus');
+const setCloudStatus=message=>{if(status)status.textContent=message};
+const revealPage=()=>document.documentElement.classList.remove('auth-check');
+const PHONE_DOMAIN='tsydiary.web.app'; // must match login.html
+const ADMIN_EMAIL='subash.admin@tsydiary.web.app'; // must match admin.html and firestore.rules
+const TSY_KEYS=['tsy_setup_skipped','tsy_rides','tsy_customers','tsy_vehicle_expenses','tsy_vehicles','tsy_fuel_settings','tsy_shop_sales','tsy_shop_expenses','tsy_profile','tsy_last_backup'];
+try {
+  const firebaseConfig={apiKey:"AIzaSyCdIh1NfeUqovLRhynUniVS6OWDvFsX9Y4",authDomain:"tsydiary.firebaseapp.com",projectId:"tsydiary",storageBucket:"tsydiary.firebasestorage.app",messagingSenderId:"1043270685414",appId:"1:1043270685414:web:5e9ad2ec11655ebce52127",measurementId:"G-EV0TSFPQEN"};
+  const app=initializeApp(firebaseConfig);
+  isSupported().then(ok=>{if(ok)getAnalytics(app)}).catch(error=>console.info('Firebase Analytics unavailable; diary sync can still work.',error));
+
+  const auth=getAuth(app),db=getFirestore(app);
+  let uid=null,writeTimer=null,unsubscribeSnapshot=null,leaving=false,askedSetup=false,currentUser=null;
+  // Customer directory for the admin panel (customers/{uid}): profile + summary totals.
+  const saveDirectory=(data,isLogin)=>{
+    if(!uid||!currentUser)return;
+    const d=data||{},p=d.profile||{},rides=Array.isArray(d.rides)?d.rides:[],exps=Array.isArray(d.expenses)?d.expenses:[];
+    const n=v=>Number(v)||0,revenue=rides.reduce((s,r)=>s+n(r.amount),0);
+    const expense=rides.reduce((s,r)=>s+n(r.fuelCost)+n(r.otherExpense),0)+exps.reduce((s,x)=>s+n(x.amount),0);
+    const lastTripDate=rides.reduce((m,r)=>(r.date||'')>m?r.date:m,'');
+    const entry={uid,name:String(p.firstName||currentUser.displayName||''),phone:String(p.phone||''),email:String(p.email||''),
+      authMethod:window.tsyAuthMethod||'',joinedAt:currentUser.metadata?.creationTime?new Date(currentUser.metadata.creationTime).toISOString():'',
+      lastActive:serverTimestamp(),stats:{trips:rides.length,revenue,expense,profit:revenue-expense,lastTripDate}};
+    if(isLogin)entry.lastLogin=serverTimestamp();
+    setDoc(doc(db,'customers',uid),entry,{merge:true}).catch(error=>console.error('Customer directory update failed:',error));
+  };
+  window.tsyLogout=async()=>{
+    if(!confirm('Log out of TSY Diary on this device?'))return;
+    try {
+      leaving=true;clearTimeout(writeTimer);
+      if(unsubscribeSnapshot)unsubscribeSnapshot();
+      await signOut(auth);
+      location.replace('index.html');
+    } catch(error) { leaving=false;console.error('Firebase sign-out failed:',error);alert('Could not log out. Please try again.'); }
+  };
+
+  const localData=()=>({
+    rides:readStore('tsy_rides',[]),customers:readStore('tsy_customers',[]),
+    expenses:readStore('tsy_vehicle_expenses',[]),
+    vehicles:readStore('tsy_vehicles',null)||[{id:'auto',name:'Auto',mileage:30,fuelPrice:100},{id:'ace',name:'Tata Ace',mileage:15,fuelPrice:100}],
+    fuelSettings:readStore('tsy_fuel_settings',null)||{mileage:30,fuelPrice:100},
+    shopSales:readStore('tsy_shop_sales',[]),shopExpenses:readStore('tsy_shop_expenses',[]),
+    profile:readStore('tsy_profile',null)||{firstName:'',phone:'',email:''}
+  });
+
+  window.tsyCloudSave=data=>{
+    if(!uid)return;
+    clearTimeout(writeTimer);
+    writeTimer=setTimeout(async()=>{
+      try {
+        await setDoc(doc(db,'users',uid,'appData','vehicleDiary'),data);
+        saveDirectory(data,false);
+        setCloudStatus('Cloud synced');
+      } catch(error) {
+        console.error('Firebase cloud save failed:',error);
+        setCloudStatus('Cloud save failed — check Firestore rules and network');
+      }
+    },450);
+  };
+
+  // Fill empty profile fields from the signed-in account (name, email, phone).
+  const fillProfileFromAccount=user=>{
+    const p=readStore('tsy_profile',null)||{firstName:'',phone:'',email:''};
+    const mail=user.email||'',isPhone=mail.endsWith('@'+PHONE_DOMAIN);
+    const next={firstName:p.firstName||user.displayName||'',phone:p.phone||(isPhone?mail.split('@')[0]:(user.phoneNumber||'').replace(/^\+91/,'')),email:p.email||(isPhone?'':mail)};
+    if(next.firstName!==p.firstName||next.phone!==p.phone||next.email!==p.email){
+      localStorage.setItem('tsy_profile',JSON.stringify(next));
+      if(typeof accountProfile!=='undefined'){accountProfile=next;}
+      return true;
+    }
+    return false;
+  };
+
+  onAuthStateChanged(auth,user=>{
+    if(leaving)return;
+    // Only real accounts may open the diary; everyone else goes to the login page.
+    if(!user||user.isAnonymous){uid=null;location.replace('login.html');return;}
+    if(user.email===ADMIN_EMAIL){location.replace('admin.html');return;}
+    uid=user.uid;currentUser=user;
+    window.tsyAuthMethod=(user.email||'').endsWith('@'+PHONE_DOMAIN)?'phone':((user.providerData[0]&&user.providerData[0].providerId)||'');
+    // Keep each account's data separate on shared devices.
+    const owner=localStorage.getItem('tsy_owner_uid');
+    if(owner&&owner!==uid){TSY_KEYS.forEach(k=>localStorage.removeItem(k));window.tsyLoadCloudData?.(localData());}
+    localStorage.setItem('tsy_owner_uid',uid);
+    fillProfileFromAccount(user);
+    revealPage();
+    setCloudStatus('Signed in — connecting cloud…');
+    const reference=doc(db,'users',uid,'appData','vehicleDiary');
+    unsubscribeSnapshot=onSnapshot(reference,snapshot=>{
+      if(snapshot.exists()){
+        const cloudData=snapshot.data()||{};
+        for(const [key,storageKey] of Object.entries({
+          rides:'tsy_rides',customers:'tsy_customers',expenses:'tsy_vehicle_expenses',
+          vehicles:'tsy_vehicles',shopSales:'tsy_shop_sales',shopExpenses:'tsy_shop_expenses'
+        })) {
+          if(Array.isArray(cloudData[key]))localStorage.setItem(storageKey,JSON.stringify(cloudData[key]));
+        }
+        if(cloudData.fuelSettings)localStorage.setItem('tsy_fuel_settings',JSON.stringify(cloudData.fuelSettings));
+        if(cloudData.profile)localStorage.setItem('tsy_profile',JSON.stringify(cloudData.profile));
+        const filled=fillProfileFromAccount(user);
+        window.tsyLoadCloudData?.(localData());
+        if(!askedSetup)saveDirectory(localData(),true);
+        if(filled)window.tsyCloudSave(localData());
+        setCloudStatus('Firebase cloud connected');
+        if(!askedSetup){askedSetup=true;window.tsyMaybeAskSetup?.();}
+      } else {
+        window.tsyLoadCloudData?.(localData());
+        window.tsyCloudSave(localData());
+        saveDirectory(localData(),true);
+        setCloudStatus('Cloud ready — saving this diary');
+        if(!askedSetup){askedSetup=true;window.tsyMaybeAskSetup?.();}
+      }
+    },error=>{
+      console.error('Firestore listener failed:',error);
+      setCloudStatus('Firestore error — check Firestore rules and permissions');
+    });
+  });
+} catch(error) {
+  console.error('Firebase startup failed; local diary mode remains available:',error);
+  setCloudStatus('Local mode — Firebase could not start. Check internet and project settings.');
+  revealPage();
+}
+</script>
+</body>
+</html>

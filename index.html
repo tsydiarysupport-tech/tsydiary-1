@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#101b2d">
+<title>TSY Diary – Trip, Fuel &amp; Profit Manager for Vehicle Owners | Sign in</title>
+<meta name="description" content="TSY Diary is a free online diary for auto, taxi and goods vehicle owners. Record every trip from pickup to drop, calculate fuel cost automatically, track expenses and shop sales, and see your daily profit — safely synced to the cloud on mobile and laptop.">
+<meta name="keywords" content="TSY Diary, vehicle diary, trip diary, auto rickshaw accounts, taxi trip tracker, Tata Ace business, fuel cost calculator, daily profit tracker, vehicle expense app, driver income app">
+<meta name="author" content="TSY Diary">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="application-name" content="TSY Diary">
+<meta name="apple-mobile-web-app-title" content="TSY Diary">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="format-detection" content="telephone=no">
+<link rel="canonical" href="https://tsydiary.web.app/login.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TSY Diary">
+<meta property="og:title" content="TSY Diary – Trip, Fuel &amp; Profit Manager for Vehicle Owners">
+<meta property="og:description" content="Record trips from pickup to drop, auto-calculate fuel cost, track expenses and see your daily profit. Free, cloud-synced, works on mobile and laptop.">
+<meta property="og:url" content="https://tsydiary.web.app/login.html">
+<meta property="og:image" content="https://tsydiary.web.app/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TSY Diary – Calculate your expenses easily">
+<meta property="og:locale" content="en_IN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="TSY Diary – Trip, Fuel &amp; Profit Manager">
+<meta name="twitter:description" content="Record trips, fuel cost, expenses and daily profit for your vehicle business. Free and cloud-synced.">
+<meta name="twitter:image" content="https://tsydiary.web.app/og-image.png">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
+<link rel="icon" type="image/png" sizes="96x96" href="favicon-96.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"TSY Diary","url":"https://tsydiary.web.app/","image":"https://tsydiary.web.app/icon-512.png","applicationCategory":"BusinessApplication","operatingSystem":"Any (web browser)","description":"Online diary for auto, taxi and goods vehicle owners to record trips, fuel cost, expenses, shop sales and daily profit.","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"inLanguage":"en-IN"}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#101b2d;--gold:#f3c623;--gold2:#e3a51b;--ink:#172338;--muted:#76829a;--line:#e2e7ef;--bg:#f5f7fb;--red:#c2341f;--green:#13895a}
+*{box-sizing:border-box}
+html,body{min-height:100%}
+body{margin:0;font-family:'DM Sans',Arial,sans-serif;color:var(--ink);background:radial-gradient(900px 500px at 85% -10%,#fff4cc 0%,transparent 60%),radial-gradient(700px 500px at -10% 110%,#e8eefb 0%,transparent 60%),var(--bg);-webkit-font-smoothing:antialiased;display:flex;flex-direction:column}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+
+/* ---------- top navbar ---------- */
+.nav{position:sticky;top:0;z-index:10;height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 max(20px,calc((100vw - 1120px)/2));background:#ffffffd9;backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid #e9edf3}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:inherit}
+.brand-logo{width:40px;height:40px;border-radius:50%;overflow:hidden;background:#fff;display:grid;place-items:center;font-size:12px;font-weight:800;color:var(--navy);box-shadow:0 0 0 2px #fff,0 0 0 3.5px #f0d36e;flex-shrink:0}
+.brand-logo img{width:100%;height:100%;object-fit:cover;display:block}
+.brand-name{font-size:18px;font-weight:800;letter-spacing:-.3px;color:var(--navy);line-height:1.1}
+.brand-name small{display:block;font-size:11px;font-weight:600;color:var(--muted);letter-spacing:0}
+.nav-action{display:flex;align-items:center;gap:10px;font-size:13.5px;color:var(--muted)}
+.nav-action button{height:38px;padding:0 16px;border-radius:10px;border:1.5px solid var(--line);background:#fff;font-weight:700;font-size:13.5px;color:var(--navy)}
+.nav-action button:hover{border-color:#cfd6e1}
+
+/* ---------- page ---------- */
+.page{flex:1;width:100%;max-width:1120px;margin:0 auto;padding:56px 20px 40px;display:grid;grid-template-columns:1fr 440px;gap:64px;align-items:center}
+.intro .badge{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:#fff;border:1px solid #efe1a6;color:#8a6500;font-size:12.5px;font-weight:700}
+.intro .badge i{width:7px;height:7px;border-radius:50%;background:var(--gold2)}
+.intro h1{font-size:44px;line-height:1.12;letter-spacing:-1.2px;margin:18px 0 14px;color:var(--navy)}
+.intro h1 span{background:linear-gradient(90deg,#e3a51b,#c98a00);-webkit-background-clip:text;background-clip:text;color:transparent}
+.intro p{font-size:16px;line-height:1.6;color:#5d6880;margin:0 0 28px;max-width:470px}
+.points{list-style:none;padding:0;margin:0;display:grid;gap:14px}
+.points li{display:flex;gap:13px;align-items:flex-start}
+.points i{width:38px;height:38px;border-radius:11px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;color:#b07f00;flex-shrink:0;box-shadow:0 4px 12px #1a2a450a}
+.points svg{width:18px;height:18px}
+.points b{display:block;font-size:14.5px;color:var(--navy)}
+.points span{font-size:13px;color:var(--muted)}
+
+/* ---------- card ---------- */
+.card{background:#fff;border:1px solid #e9edf3;border-radius:22px;padding:30px;box-shadow:0 24px 60px #1a2a4514}
+.card h2{font-size:24px;letter-spacing:-.5px;margin:0 0 4px;color:var(--navy)}
+.card .sub{color:var(--muted);font-size:14px;margin:0 0 22px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;background:#eef1f6;border-radius:12px;padding:4px;margin-bottom:22px}
+.tabs button{border:0;background:transparent;padding:10px 8px;border-radius:9px;font-weight:700;font-size:14px;color:#5d687b;transition:.18s}
+.tabs button.active{background:#fff;color:var(--navy);box-shadow:0 2px 8px #1a2a4517}
+.field{display:block;margin-bottom:14px}
+.label{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:700;color:#38445a;margin-bottom:7px}
+.input,.prefix-wrap{width:100%;height:50px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font-size:15.5px;outline:none;transition:border-color .15s,box-shadow .15s}
+.input{padding:0 15px}
+.input::placeholder,.prefix-wrap input::placeholder{color:#a8b1bf}
+.input:focus,.prefix-wrap:focus-within{border-color:var(--gold2);box-shadow:0 0 0 4px #f3c62333}
+.invalid,.invalid:focus,.prefix-wrap.invalid{border-color:#e2725f !important;box-shadow:0 0 0 4px #e2725f1f !important}
+.prefix-wrap{display:flex;align-items:center;overflow:hidden}
+.prefix-wrap .prefix{height:100%;display:flex;align-items:center;padding:0 13px;font-weight:700;color:#38445a;background:#f7f9fc;border-right:1.5px solid var(--line)}
+.prefix-wrap input{flex:1;min-width:0;border:0;outline:none;height:100%;padding:0 14px;font-size:15.5px;letter-spacing:.4px;background:transparent}
+.pass-wrap{position:relative}
+.pass-wrap .input{padding-right:62px}
+.pass-toggle{position:absolute;right:7px;top:50%;transform:translateY(-50%);border:0;background:transparent;color:var(--muted);font-size:12.5px;font-weight:700;padding:8px}
+.hint{font-size:12px;color:var(--muted);margin-top:6px}
+.btn{width:100%;height:50px;border-radius:12px;border:0;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;gap:10px;transition:transform .08s,box-shadow .15s,background .15s,border-color .15s}
+.btn:active{transform:translateY(1px)}
+.btn[disabled]{opacity:.65;cursor:wait}
+.btn-primary{background:linear-gradient(180deg,#f6cd35,var(--gold2));color:var(--navy);box-shadow:0 8px 20px #e3a51b40;margin-top:6px}
+.btn-primary:hover{box-shadow:0 10px 26px #e3a51b59}
+.btn-ghost{background:#fff;border:1.5px solid var(--line);color:var(--ink);font-size:14px}
+.btn-ghost:hover{border-color:#c9d1dc;background:#fbfcfd}
+.btn svg{width:19px;height:19px;flex-shrink:0}
+.spinner{width:18px;height:18px;border-radius:50%;border:2.5px solid currentColor;border-right-color:transparent;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.divider{display:flex;align-items:center;gap:12px;color:#9aa4b3;font-size:12.5px;font-weight:600;margin:20px 0 14px}
+.divider::before,.divider::after{content:"";flex:1;height:1px;background:var(--line)}
+.alt{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.link{border:0;background:none;padding:0;color:#9a6c00;font-weight:700;font-size:12.5px}
+.link:hover{text-decoration:underline}
+.alert{display:none;gap:10px;align-items:flex-start;border-radius:12px;padding:11px 13px;font-size:13.5px;line-height:1.45;margin-bottom:16px}
+.alert.show{display:flex}
+.alert.error{background:#fdeeea;color:var(--red);border:1px solid #f6cfc6}
+.alert.success{background:#e8f7ef;color:var(--green);border:1px solid #bfe6d1}
+.alert svg{width:18px;height:18px;flex-shrink:0;margin-top:1px}
+.switch-line{text-align:center;font-size:13.5px;color:var(--muted);margin:18px 0 0}
+.legal{display:flex;align-items:center;justify-content:center;gap:6px;color:#98a2b1;font-size:12px;margin:16px 0 0}
+.legal svg{width:13px;height:13px}
+.signup-only{display:none}
+body.mode-signup .signup-only{display:block}
+body.mode-signup .signin-only{display:none !important}
+.by-email .by-phone{display:none}
+.by-email-only{display:none}
+.by-email .by-email-only{display:block}
+footer{text-align:center;color:#9aa4b3;font-size:12px;padding:0 20px 22px}
+
+/* loader while checking an existing session */
+.loader{position:fixed;inset:0;background:var(--bg);display:grid;place-items:center;z-index:50;transition:opacity .25s}
+.loader.hide{opacity:0;pointer-events:none}
+.loader .spinner{width:32px;height:32px;color:var(--gold2);border-width:3px}
+
+/* ---------- responsive ---------- */
+@media(max-width:960px){
+ .wide-br{display:none}
+ .page{grid-template-columns:1fr;max-width:460px;gap:22px;padding:26px 18px 26px;align-items:start}
+ .intro .badge{display:none}
+ .intro h1{font-size:26px;letter-spacing:-.6px;margin:0 0 6px;text-align:center}
+ .intro p{font-size:13.5px;margin:0 auto;text-align:center}
+ .points{display:none}
+}
+@media(max-width:480px){
+ .nav{height:56px;padding:0 14px}
+ .brand-logo{width:34px;height:34px}
+ .brand-name{font-size:16px}.brand-name small{font-size:10px}
+ .nav-action span{display:none}
+ .nav-action button{height:34px;padding:0 12px;font-size:12.5px}
+ .page{padding:18px 14px 18px;gap:16px}
+ .intro h1{font-size:21px}.intro p{font-size:12.5px}
+ .card{padding:20px 16px;border-radius:18px}
+ .card h2{font-size:20px}.card .sub{font-size:12.5px;margin-bottom:16px}
+ .tabs{margin-bottom:16px}.tabs button{padding:8px 6px;font-size:13px}
+ .field{margin-bottom:11px}.label{font-size:12px;margin-bottom:5px}
+ .input,.prefix-wrap,.btn{height:45px}
+ .input,.prefix-wrap input{font-size:15px}
+ .btn{font-size:14px}.btn-ghost{font-size:13px}
+ .divider{margin:16px 0 12px}
+ .alert{font-size:12.5px;padding:10px 12px}
+ footer{font-size:11px;padding-bottom:16px}
+}
+
+/* ===== v2: dark navbar + one-screen (no scroll) layout ===== */
+@media(min-width:481px){body.mode-signup .pw-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}body.mode-signup .pw-row .pass-wrap .input{padding-right:54px}}
+html,body{height:100%}
+body{height:100dvh;overflow:hidden}
+.nav{flex-shrink:0;height:60px;background:#101b2d;border-bottom:1px solid #ffffff12;backdrop-filter:none;box-shadow:0 6px 20px #0b142433}
+.nav::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:linear-gradient(90deg,#f3c623,#e3a51b 40%,transparent)}
+.brand-logo{width:38px;height:38px;box-shadow:0 0 0 2px #101b2d,0 0 0 3.5px #f3c623}
+.brand-name{color:#fff;font-size:17px}.brand-name small{color:#9fabbf}
+.page{min-height:0;overflow-y:auto;padding:28px 20px;align-content:center}
+.card{padding:26px 28px}
+.card .sub{margin-bottom:18px}.tabs{margin-bottom:18px}
+.field{margin-bottom:12px}
+.input,.prefix-wrap,.btn{height:46px}
+.divider{margin:16px 0 12px}.switch-line{margin:14px 0 0}.legal{margin:10px 0 0}
+footer{flex-shrink:0;padding:0 20px 12px;font-size:11.5px}
+@media(min-width:961px) and (max-height:780px){
+ footer{display:none}.page{padding:14px 20px}.intro .badge{display:none}
+ .intro h1{font-size:36px;margin:12px 0 10px}.intro p{margin-bottom:18px;font-size:15px}.points{gap:10px}
+ .card{padding:20px 24px}.card h2{font-size:21px}.card .sub{margin-bottom:14px}.tabs{margin-bottom:14px}.tabs button{padding:8px}
+ .field{margin-bottom:9px}.input,.prefix-wrap,.btn{height:42px}.divider{margin:12px 0 10px}.switch-line{margin-top:10px}.legal{display:none}}
+@media(max-width:960px){
+ .page{max-width:430px;gap:14px;padding:16px 16px 10px;align-content:start}
+ .intro h1{font-size:20px;margin:0}
+ .intro p{display:none}
+ footer{display:none}
+}
+@media(max-width:480px){
+ .nav{height:52px;padding:0 14px}
+ .brand-logo{width:32px;height:32px}
+ .brand-name{font-size:15.5px}.brand-name small{font-size:9.5px}
+ .page{padding:12px 12px 8px;gap:10px}
+ .intro h1{font-size:17px;letter-spacing:-.3px}
+ .card{padding:16px 15px;border-radius:16px}
+ .card h2{font-size:19px}.card .sub{font-size:12px;margin-bottom:12px}
+ .tabs{margin-bottom:12px;padding:3px}.tabs button{padding:7px 6px;font-size:12.5px}
+ .field{margin-bottom:9px}.label{font-size:11.5px;margin-bottom:4px}
+ .input,.prefix-wrap,.btn{height:42px;border-radius:10px}
+ .input,.prefix-wrap input{font-size:14.5px}.prefix-wrap .prefix{padding:0 11px;font-size:14px}
+ .btn{font-size:13.5px}.btn-primary{margin-top:4px}.btn-ghost{font-size:12.5px}
+ .divider{margin:12px 0 9px;font-size:11.5px}
+ .alt{gap:8px}
+ .switch-line{margin-top:10px;font-size:12.5px}.switch-line .link{font-size:12.5px !important}
+ .legal{margin-top:6px;font-size:10.5px}
+ .alert{margin-bottom:10px}
+}
+@media(min-width:961px) and (max-height:680px){.page{padding:8px 20px}.card .sub{display:none}.card h2{margin-bottom:12px}.switch-line{margin-top:8px}}
+@media(max-width:960px) and (max-height:740px){
+ .intro{display:none}.legal{display:none}
+ .card .sub{display:none}
+}
+
+/* ===== v3: slogan on top, login box centred below ===== */
+.page{grid-template-columns:1fr;max-width:520px;gap:22px;justify-items:stretch;align-content:center;padding:24px 20px}
+.intro{text-align:center}
+.intro .badge{display:inline-flex;margin:0 auto}
+.intro h1{font-size:34px;line-height:1.15;letter-spacing:-.9px;margin:12px 0 8px;text-align:center}
+.intro h1 span{display:inline-block}
+.intro p{display:block;font-size:14.5px;margin:0 auto;max-width:460px;text-align:center}
+.points,.wide-br{display:none}
+.card{width:100%;max-width:440px;margin:0 auto}
+@media(min-width:961px) and (max-height:820px){.intro .badge{display:none}.intro h1{font-size:27px;margin:0 0 4px}.intro p{font-size:13.5px}.page{gap:14px}}
+@media(min-width:961px) and (max-height:700px){.intro p{display:none}.page{gap:10px}}
+@media(max-width:960px){.page{max-width:440px;gap:14px;align-content:start}.intro .badge{display:none}.intro h1{font-size:22px;margin:0 0 4px}.intro p{display:block;font-size:12.5px}}
+@media(max-width:480px){.page{gap:10px}.intro h1{font-size:17.5px;letter-spacing:-.3px}.intro p{font-size:11.5px}}
+@media(max-height:740px) and (max-width:960px){.intro{display:block}.intro p{display:none}.intro h1{font-size:16px}}
+
+/* ===== v3b: keep the stacked layout on one screen ===== */
+footer{display:none}
+.legal{display:none}
+@media(min-height:961px){.legal{display:flex}}
+body.mode-signup .intro p,body.mode-signup .card .sub{display:none}
+body.mode-signup .card h2{margin-bottom:14px}
+.alert{padding:8px 12px;margin-bottom:12px;font-size:13px}
+@media(min-width:961px){.card{padding:22px 26px}.tabs{margin-bottom:14px}.field{margin-bottom:10px}.input,.prefix-wrap,.btn{height:44px}.divider{margin:14px 0 10px}.switch-line{margin-top:12px}}
+@media(min-width:961px) and (max-height:760px){.card{padding:18px 24px}.card h2{font-size:20px}.input,.prefix-wrap,.btn{height:40px}.field{margin-bottom:8px}.label{margin-bottom:4px}.tabs button{padding:7px}.divider{margin:10px 0 8px}.switch-line{margin-top:8px;font-size:12.5px}.page{padding:12px 20px}}
+@media(max-width:960px) and (max-height:740px){body.mode-signup .intro{display:none}}
+@media(max-width:480px) and (max-height:700px){.card{padding:12px 13px}.card h2{font-size:17px}body.mode-signup .card h2{margin-bottom:10px}.tabs{margin-bottom:10px}.tabs button{padding:6px}.field{margin-bottom:7px}.input,.prefix-wrap,.btn{height:38px}.divider{margin:9px 0 7px}.switch-line{margin-top:7px}.alert{padding:6px 10px;margin-bottom:8px;font-size:12px}.page{padding:8px 10px}}
+@media(min-width:961px) and (max-height:700px){.intro h1{font-size:22px;margin:0}.page{gap:8px;padding:8px 20px}}
+</style>
+</head>
+<body>
+<div class="loader" id="loader"><div class="spinner"></div></div>
+
+<header class="nav">
+  <a class="brand" href="login.html" aria-label="TSY Diary home">
+    <span class="brand-logo"><img src="logo.png" alt="TSY Diary logo" onerror="this.parentElement.textContent='TSY'"></span>
+    <span class="brand-name">TSY Diary<small>Vehicle &amp; Shop Manager</small></span>
+  </a>
+</header>
+
+<main class="page">
+  <section class="intro">
+    <div class="badge"><i></i>Vehicle Trip &amp; Profit Manager</div>
+    <h1>Track every trip. Control every expense. <span>Grow your profit.</span></h1>
+    <p>Trips, fuel, expenses and daily profit for your vehicle business, in one simple diary.</p>
+  </section>
+
+  <section class="card" aria-labelledby="title">
+    <h2 id="title">Welcome back</h2>
+    <p class="sub" id="subtitle">Sign in with your mobile number and password.</p>
+
+    <div class="tabs" role="tablist">
+      <button type="button" class="active" data-mode="signin" role="tab" aria-selected="true">Sign In</button>
+      <button type="button" data-mode="signup" role="tab" aria-selected="false">Create Account</button>
+    </div>
+
+    <div class="alert" id="alert" role="alert"></div>
+
+    <form id="authForm" novalidate>
+      <label class="field signup-only"><span class="label">Full name</span>
+        <input class="input" id="fullName" placeholder="Enter your full name" autocomplete="name" maxlength="60">
+      </label>
+
+      <label class="field by-phone"><span class="label">Mobile number</span>
+        <div class="prefix-wrap" id="phoneWrap"><span class="prefix">+91</span>
+          <input id="phone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="10-digit mobile number" maxlength="11">
+        </div>
+      </label>
+
+      <label class="field by-email-only"><span class="label">Email address</span>
+        <input class="input" id="email" type="email" placeholder="name@example.com" autocomplete="email" maxlength="120">
+      </label>
+
+      <div class="pw-row">
+      <div class="field"><div class="label"><label for="password">Password</label><button type="button" class="link signin-only by-email-only" id="forgotBtn">Forgot password?</button></div>
+        <div class="pass-wrap"><input class="input" id="password" type="password" placeholder="Enter your password" autocomplete="current-password" maxlength="64"><button type="button" class="pass-toggle" data-for="password" aria-label="Show password">Show</button></div>
+      </div>
+
+      <div class="field signup-only"><div class="label"><label for="password2">Confirm password</label></div>
+        <div class="pass-wrap"><input class="input" id="password2" type="password" placeholder="Type it again" autocomplete="new-password" maxlength="64"><button type="button" class="pass-toggle" data-for="password2" aria-label="Show password">Show</button></div>
+      </div>
+      </div>
+
+      <button class="btn btn-primary" type="submit" id="submitBtn">Sign In</button>
+    </form>
+
+    <div class="divider">or continue with</div>
+    <div class="alt">
+      <button class="btn btn-ghost" type="button" id="methodBtn">
+        <svg id="methodIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>
+        <span id="methodText">Email</span>
+      </button>
+      <button class="btn btn-ghost" type="button" id="googleBtn">
+        <svg viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>
+        <span>Google</span>
+      </button>
+    </div>
+
+    <p class="switch-line"><span id="switchText">Don't have an account?</span> <button type="button" class="link" id="switchBtn" style="font-size:13.5px">Create one</button></p>
+    <p class="legal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Secured with Firebase Authentication</p>
+  </section>
+</main>
+<footer>© <span id="year"></span> TSY Diary · Vehicle &amp; Shop Manager</footer>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { getAuth, onAuthStateChanged, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendPasswordResetEmail, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, updateProfile } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+
+// Mobile-number accounts are stored in Firebase Authentication as  <10-digit number>@PHONE_DOMAIN
+// (a domain this Firebase project owns, so no real person's inbox is involved). home.html uses the same value.
+const PHONE_DOMAIN='tsydiary.web.app';
+
+const firebaseConfig={apiKey:"AIzaSyCdIh1NfeUqovLRhynUniVS6OWDvFsX9Y4",authDomain:"tsydiary.firebaseapp.com",projectId:"tsydiary",storageBucket:"tsydiary.firebasestorage.app",messagingSenderId:"1043270685414",appId:"1:1043270685414:web:5e9ad2ec11655ebce52127",measurementId:"G-EV0TSFPQEN"};
+const app=initializeApp(firebaseConfig),auth=getAuth(app);
+auth.useDeviceLanguage();
+
+// Super admin: typing the admin ID + password in this same form opens admin.html.
+// A separate named app keeps the admin session apart from customer sessions (admin.html uses the same name).
+const ADMIN_ID='subash',ADMIN_PASS='6869',ADMIN_EMAIL='subash.admin@tsydiary.web.app';
+const adminAuth=getAuth(initializeApp(firebaseConfig,'tsy-admin'));
+async function adminSignIn(pass){
+  const fbPass='TSY-admin-'+pass;
+  try{await signInWithEmailAndPassword(adminAuth,ADMIN_EMAIL,fbPass)}
+  catch(err){
+    if(['auth/invalid-credential','auth/user-not-found','auth/invalid-login-credentials'].includes(err.code))await createUserWithEmailAndPassword(adminAuth,ADMIN_EMAIL,fbPass);
+    else throw err;
+  }
+}
+
+const $=id=>document.getElementById(id);
+const ICON_ERR='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>';
+const ICON_OK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg>';
+const ICON_MAIL='<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/>';
+const ICON_PHONE='<rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/>';
+let mode='signin',byEmail=false,busy=false;
+$('year').textContent=new Date().getFullYear();
+
+/* ---------- helpers ---------- */
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const host=location.hostname;
+function show(type,msg){const el=$('alert');el.className='alert show '+type;el.innerHTML=(type==='error'?ICON_ERR:ICON_OK)+'<div>'+msg+'</div>'}
+function clearAlert(){$('alert').className='alert';document.querySelectorAll('.invalid').forEach(e=>e.classList.remove('invalid'))}
+function invalid(el,msg){el.classList.add('invalid');show('error',msg);(el.tagName==='INPUT'?el:el.querySelector('input')).focus();return false}
+function setLoading(btn,on,label){if(on){btn.dataset.label=btn.innerHTML;btn.innerHTML='<span class="spinner"></span><span>'+label+'</span>';btn.disabled=true}else if(btn.dataset.label){btn.innerHTML=btn.dataset.label;btn.disabled=false}}
+const phoneDigits=()=>$('phone').value.replace(/\D/g,'');
+const phoneEmail=d=>d+'@'+PHONE_DOMAIN;
+function friendly(e){
+  const c=(e&&e.code)||'';
+  const who=byEmail?'email':'mobile number';
+  const map={
+    'auth/operation-not-allowed':'This sign-in method is not switched on yet. In Firebase Console open <b>Authentication → Sign-in method</b> and enable it.',
+    'auth/admin-restricted-operation':'This sign-in method is not switched on yet. In Firebase Console open <b>Authentication → Sign-in method</b> and enable it.',
+    'auth/unauthorized-domain':`This website address (<b>${esc(host)}</b>) is not allowed yet. In Firebase Console open <b>Authentication → Settings → Authorized domains</b> and add <b>${esc(host)}</b>.`,
+    'auth/too-many-requests':'Too many attempts. Please wait a few minutes and try again.',
+    'auth/invalid-email':'Please enter a valid email address.',
+    'auth/missing-password':'Please enter your password.',
+    'auth/weak-password':'Password must be at least 6 characters.',
+    'auth/email-already-in-use':byEmail?'An account with this email already exists. Please sign in instead.':'This mobile number is already registered. Please sign in instead.',
+    'auth/invalid-credential':`Incorrect ${who} or password.`,
+    'auth/invalid-login-credentials':`Incorrect ${who} or password.`,
+    'auth/wrong-password':`Incorrect ${who} or password.`,
+    'auth/user-not-found':`No account found with this ${who}. Please create an account.`,
+    'auth/user-disabled':'This account has been disabled.',
+    'auth/network-request-failed':'No internet connection. Please check your network and try again.',
+    'auth/popup-blocked':'The Google window was blocked. Please allow pop-ups and try again.',
+    'auth/account-exists-with-different-credential':'This email is already linked to another sign-in method. Please use that method.'
+  };
+  return map[c]||('Something went wrong. Please try again.'+(c?` <small>(${esc(c)})</small>`:''));
+}
+function saveProfile(user,extra={}){
+  let p={};try{p=JSON.parse(localStorage.getItem('tsy_profile')||'{}')||{}}catch{}
+  const mail=user.email||'',isPhone=mail.endsWith('@'+PHONE_DOMAIN);
+  const profile={firstName:extra.name||user.displayName||p.firstName||'',phone:(isPhone?mail.split('@')[0]:'')||p.phone||'',email:(isPhone?'':mail)||p.email||''};
+  localStorage.setItem('tsy_profile',JSON.stringify(profile));
+}
+function goHome(){location.replace('home.html')}
+
+/* ---------- existing session ---------- */
+onAuthStateChanged(auth,user=>{
+  if(user&&!user.isAnonymous&&!busy){saveProfile(user);goHome();return}
+  $('loader').classList.add('hide');
+});
+getRedirectResult(auth).then(r=>{if(r&&r.user){saveProfile(r.user);goHome()}}).catch(e=>{if(e.code)show('error',friendly(e))});
+
+/* ---------- mode + method ---------- */
+function render(){
+  const up=mode==='signup';
+  document.body.classList.toggle('mode-signup',up);
+  document.body.classList.toggle('by-email',byEmail);
+  document.querySelectorAll('.tabs button').forEach(b=>{const on=b.dataset.mode===mode;b.classList.toggle('active',on);b.setAttribute('aria-selected',on)});
+  $('title').textContent=up?'Create your account':'Welcome back';
+  $('subtitle').textContent=up?`Sign up with your ${byEmail?'email':'mobile number'} in less than a minute.`:`Sign in with your ${byEmail?'email':'mobile number'} and password.`;
+  $('submitBtn').textContent=up?'Create Account':'Sign In';
+  $('password').placeholder=up?'6+ characters':'Enter your password';
+  $('password').setAttribute('autocomplete',up?'new-password':'current-password');
+  $('methodText').textContent=byEmail?'Mobile number':'Email';
+  $('methodIcon').innerHTML=byEmail?ICON_PHONE:ICON_MAIL;
+  $('switchText').textContent=up?'Already have an account?':"Don't have an account?";
+  $('switchBtn').textContent=up?'Sign in':'Create one';
+}
+function setMode(m){mode=m;clearAlert();render();(m==='signup'?$('fullName'):(byEmail?$('email'):$('phone'))).focus()}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>setMode(b.dataset.mode));
+$('switchBtn').onclick=()=>setMode(mode==='signup'?'signin':'signup');
+$('methodBtn').onclick=()=>{byEmail=!byEmail;clearAlert();render();(byEmail?$('email'):$('phone')).focus()};
+render();
+
+/* ---------- inputs ---------- */
+$('phone').addEventListener('input',e=>{if(/[a-z]/i.test(e.target.value)){e.target.value=e.target.value.replace(/[^a-z0-9.]/gi,'').slice(0,11);$('phoneWrap').classList.remove('invalid');return}let d=e.target.value.replace(/\D/g,'').slice(0,10);e.target.value=d.length>5?d.slice(0,5)+' '+d.slice(5):d;$('phoneWrap').classList.remove('invalid')});
+for(const id of ['fullName','email','password','password2'])$(id).addEventListener('input',e=>e.target.classList.remove('invalid'));
+document.querySelectorAll('.pass-toggle').forEach(t=>t.onclick=()=>{const p=$(t.dataset.for),s=p.type==='password';p.type=s?'text':'password';t.textContent=s?'Hide':'Show'});
+
+/* ---------- submit ---------- */
+$('authForm').onsubmit=async e=>{
+  e.preventDefault();clearAlert();
+  const up=mode==='signup',name=$('fullName').value.trim(),pass=$('password').value;
+  const typedId=(byEmail?$('email').value:$('phone').value).trim().toLowerCase();
+  if(typedId===ADMIN_ID){
+    if(pass!==ADMIN_PASS)return invalid($('password'),'Incorrect admin ID or password.');
+    const btn=$('submitBtn');setLoading(btn,true,'Opening admin panel…');busy=true;
+    try{await adminSignIn(pass);show('success','Welcome Subash! Opening the admin panel…');location.replace('admin.html')}
+    catch(err){busy=false;setLoading(btn,false);show('error',err.code==='auth/email-already-in-use'?'Admin account password mismatch in Firebase. Reset it in Firebase Console → Authentication.':friendly(err))}
+    return;
+  }
+  if(up&&name.length<2)return invalid($('fullName'),'Please enter your full name.');
+  let email,digits='';
+  if(byEmail){email=$('email').value.trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return invalid($('email'),'Please enter a valid email address.')}
+  else{digits=phoneDigits();if(!/^[6-9]\d{9}$/.test(digits))return invalid($('phoneWrap'),'Enter a valid 10-digit mobile number.');email=phoneEmail(digits)}
+  if(!pass)return invalid($('password'),'Please enter your password.');
+  if(up&&pass.length<6)return invalid($('password'),'Password must be at least 6 characters.');
+  if(up&&pass!==$('password2').value)return invalid($('password2'),'Passwords do not match.');
+  const btn=$('submitBtn');setLoading(btn,true,up?'Creating account…':'Signing in…');busy=true;
+  try{
+    const cred=up?await createUserWithEmailAndPassword(auth,email,pass):await signInWithEmailAndPassword(auth,email,pass);
+    if(up)await updateProfile(cred.user,{displayName:name}).catch(()=>{});
+    saveProfile(cred.user,{name:up?name:''});
+    show('success',up?'Account created! Opening your diary…':'Signed in! Opening your diary…');
+    goHome();
+  }catch(err){busy=false;setLoading(btn,false);show('error',friendly(err))}
+};
+
+$('forgotBtn').onclick=async()=>{
+  clearAlert();const email=$('email').value.trim();
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return invalid($('email'),'Enter your email address above, then tap “Forgot password?”.');
+  try{await sendPasswordResetEmail(auth,email);show('success','Password reset link sent to <b>'+esc(email)+'</b>. Please check your inbox.')}catch(err){show('error',friendly(err))}
+};
+
+/* ---------- Google ---------- */
+$('googleBtn').onclick=async()=>{
+  clearAlert();const btn=$('googleBtn');setLoading(btn,true,'Opening…');busy=true;
+  const provider=new GoogleAuthProvider();provider.setCustomParameters({prompt:'select_account'});
+  try{const cred=await signInWithPopup(auth,provider);saveProfile(cred.user);goHome()}
+  catch(err){
+    busy=false;setLoading(btn,false);
+    if(err.code==='auth/popup-closed-by-user'||err.code==='auth/cancelled-popup-request')return;
+    if(err.code==='auth/popup-blocked'){try{await signInWithRedirect(auth,provider);return}catch(e2){err=e2}}
+    show('error',friendly(err));
+  }
+};
+</script>
+</body>
+</html>
